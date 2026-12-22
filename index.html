@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategi Marketing B2B SaaS &amp; Solusi RFID — 3 Skenario (v2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .slide { display: none; }
+    .slide.active { display: block; animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #111827 !important; }
+      .slide { display: block !important; page-break-after: always; break-after: page; margin-bottom: 24px; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .print-card { border: 1px solid #d1d5db !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background,#f8fafc)] text-[var(--foreground,#0f172a)] antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="no-print sticky top-0 z-30 bg-[var(--card,#ffffff)]/95 backdrop-blur border-b border-[var(--border,#e2e8f0)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] flex items-center justify-center font-bold text-sm shrink-0">R</div>
+        <div class="min-w-0">
+          <div class="text-sm font-semibold truncate text-[var(--foreground,#0f172a)]">Strategi Marketing SaaS &amp; RFID</div>
+          <div class="text-xs text-[var(--muted-foreground,#475569)] hidden sm:block">Budget Rp 180 Jt vs Target Rp 10 Miliar</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="slideCounter" class="text-xs font-mono tabular-nums px-2.5 py-1 rounded-md border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] text-[var(--muted-foreground,#475569)]">1 / 10</span>
+        <button id="printBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] hover:bg-[var(--content,#f1f5f9)] text-[var(--foreground,#0f172a)] transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+          <span class="hidden sm:inline">Cetak / PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-1 bg-[var(--border,#e2e8f0)]">
+      <div id="progressBar" class="h-full bg-[var(--primary,#2563eb)] transition-all duration-300" style="width: 10%;"></div>
+    </div>
+
+    <!-- Scrollable Slide Pills -->
+    <div id="pillBar" class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap border-t border-[var(--card-border,#e2e8f0)]"></div>
+  </header>
+
+  <!-- Main Slide Viewport -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide active" data-title="1. Cover">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-10 md:p-12 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-10 pointer-events-none" style="background: var(--primary, #2563eb);"></div>
+        <div class="relative z-10 space-y-8">
+          <div class="space-y-4 max-w-3xl">
+            <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] text-[var(--primary,#2563eb)]">
+              Executive Deck &bull; B2B Marketing Strategy
+            </span>
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight text-[var(--foreground,#0f172a)]">
+              Strategi Marketing B2B SaaS &amp; Solusi RFID
+            </h1>
+            <p class="text-sm sm:text-lg text-[var(--muted-foreground,#475569)] leading-relaxed">
+              Perbandingan mendalam 3 skenario eksekusi tahunan: memaksimalkan budget <strong class="text-[var(--foreground,#0f172a)]">Rp 180 Juta/tahun</strong> dibandingkan kebutuhan ideal untuk mengejar target <strong class="text-[var(--foreground,#0f172a)]">Rp 10 Miliar/tahun</strong>.
+            </p>
+          </div>
+
+          <!-- 5 Produk Snapshot -->
+          <div class="space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground,#475569)]">Portofolio 5 Produk (Nilai per Closing)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3.5">
+                <div class="text-xs text-[var(--muted-foreground,#475569)]">SaaS Aset</div>
+                <div class="text-sm font-semibold mt-0.5">Aseta</div>
+                <div class="text-base font-bold font-mono tabular-nums mt-2" style="color: var(--chart-1, #2563eb);">Rp 15 jt</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3.5">
+                <div class="text-xs text-[var(--muted-foreground,#475569)]">Supply &amp; Tag</div>
+                <div class="text-sm font-semibold mt-0.5">Hardware RFID</div>
+                <div class="text-base font-bold font-mono tabular-nums mt-2" style="color: var(--chart-2, #0891b2);">Rp 20 jt</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3.5">
+                <div class="text-xs text-[var(--muted-foreground,#475569)]">Event Sports</div>
+                <div class="text-sm font-semibold mt-0.5">Race Timing</div>
+                <div class="text-base font-bold font-mono tabular-nums mt-2" style="color: var(--chart-3, #7c3aed);">Rp 30 jt</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3.5">
+                <div class="text-xs text-[var(--muted-foreground,#475569)]">Enterprise Ops</div>
+                <div class="text-sm font-semibold mt-0.5">WMS RFID</div>
+                <div class="text-base font-bold font-mono tabular-nums mt-2" style="color: var(--chart-4, #ea580c);">Rp 80 jt</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3.5 col-span-2 sm:col-span-1">
+                <div class="text-xs text-[var(--muted-foreground,#475569)]">End-to-End</div>
+                <div class="text-sm font-semibold mt-0.5">Custom RFID</div>
+                <div class="text-base font-bold font-mono tabular-nums mt-2" style="color: var(--chart-5, #db2777);">Rp 150 jt</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Channel Badges -->
+          <div class="pt-4 border-t border-[var(--card-border,#e2e8f0)] flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-medium text-[var(--muted-foreground,#475569)] mr-1">Channel Utama:</span>
+              <span class="text-xs px-2.5 py-1 rounded-md border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] font-medium">Google Ads</span>
+              <span class="text-xs px-2.5 py-1 rounded-md border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] font-medium">Meta Ads</span>
+              <span class="text-xs px-2.5 py-1 rounded-md border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] font-medium">Webinar</span>
+              <span class="text-xs px-2.5 py-1 rounded-md border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] font-medium">Workshop Offline</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Gunakan tombol <kbd class="px-1.5 py-0.5 rounded border border-[var(--border,#e2e8f0)] font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded border border-[var(--border,#e2e8f0)] font-mono">→</kbd> untuk navigasi slide</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PRODUCT-CHANNEL FIT -->
+    <section class="slide" data-title="2. Product-Channel Fit">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Fondasi Strategi</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Portofolio Produk &amp; Product–Channel Fit</h2>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">Budget tidak dibagi rata ke semua channel—setiap produk dicocokkan dengan cara pembelinya mengambil keputusan.</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[var(--border,#e2e8f0)]">
+          <table class="w-full text-left border-collapse min-w-[560px]">
+            <thead>
+              <tr class="bg-[var(--background,#f8fafc)] border-b border-[var(--border,#e2e8f0)] text-xs uppercase tracking-wider text-[var(--muted-foreground,#475569)]">
+                <th class="py-3 px-4 font-semibold">Produk</th>
+                <th class="py-3 px-4 font-semibold">Nilai Closing</th>
+                <th class="py-3 px-4 font-semibold">Karakter Pembeli</th>
+                <th class="py-3 px-4 font-semibold">Channel Utama</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border,#e2e8f0)] text-sm">
+              <tr>
+                <td class="py-3.5 px-4 font-semibold">Hardware &amp; Consumables RFID</td>
+                <td class="py-3.5 px-4 font-mono tabular-nums">~Rp 20 jt</td>
+                <td class="py-3.5 px-4 text-[var(--muted-foreground,#475569)]">Sudah tahu butuh, bandingkan harga &amp; stok (<em>high intent</em>)</td>
+                <td class="py-3.5 px-4 font-medium">Google Ads (Search)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold">Aseta (SaaS Aset)</td>
+                <td class="py-3.5 px-4 font-mono tabular-nums">~Rp 15 jt</td>
+                <td class="py-3.5 px-4 text-[var(--muted-foreground,#475569)]">Butuh solusi cepat, siklus keputusan relatif pendek</td>
+                <td class="py-3.5 px-4 font-medium">Google Ads + Webinar + Meta</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold">Race Timing System</td>
+                <td class="py-3.5 px-4 font-mono tabular-nums">~Rp 30 jt</td>
+                <td class="py-3.5 px-4 text-[var(--muted-foreground,#475569)]">Niche EO lari/sepeda/triathlon, sangat visual</td>
+                <td class="py-3.5 px-4 font-medium">Meta Ads (Video) + Google Ads</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold">WMS RFID</td>
+                <td class="py-3.5 px-4 font-mono tabular-nums">~Rp 80 jt</td>
+                <td class="py-3.5 px-4 text-[var(--muted-foreground,#475569)]">Butuh bukti nyata, demo kecepatan scan &amp; persetujuan manajemen</td>
+                <td class="py-3.5 px-4 font-medium">Workshop Offline + Webinar + Google</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-semibold">Proyek Custom RFID</td>
+                <td class="py-3.5 px-4 font-mono tabular-nums">~Rp 150 jt</td>
+                <td class="py-3.5 px-4 text-[var(--muted-foreground,#475569)]">Sangat teknis, butuh <em>trust</em> tinggi &amp; konsultasi mendalam</td>
+                <td class="py-3.5 px-4 font-medium">Workshop VIP + Retargeting Meta</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Trojan Horse Callout -->
+        <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[var(--primary-foreground,#ffffff)] bg-[var(--primary,#2563eb)] w-fit">Strategi &ldquo;Trojan Horse&rdquo;</div>
+          <p class="text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+            Jangan paksa proyek <strong class="text-[var(--foreground,#0f172a)]">Rp 150 juta</strong> langsung closing dari iklan dingin. Gunakan <strong class="text-[var(--foreground,#0f172a)]">Hardware/Consumables (Rp 20 jt)</strong> atau <strong class="text-[var(--foreground,#0f172a)]">Aseta (Rp 15 jt)</strong> sebagai pintu masuk pembuktian kualitas, lalu lakukan <strong class="text-[var(--foreground,#0f172a)]">upsell ke WMS RFID (Rp 80 jt) &amp; Custom RFID (Rp 150 jt)</strong> tanpa tambahan biaya iklan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: EXECUTIVE COMPARISON -->
+    <section class="slide" data-title="3. Ringkasan 3 Skenario">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Executive Summary</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Perbandingan 3 Skenario Tahunan</h2>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">Murni mengandalkan Rp 180 juta untuk Rp 10 miliar butuh ROAS 55,5x (tidak realistis). Berikut 3 pilihan strategi yang terukur.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Skenario A -->
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[var(--border,#e2e8f0)] text-[var(--warning,#d97706)]">Skenario A</span>
+                <span class="text-xs font-medium text-[var(--warning,#d97706)]">Risiko Tinggi</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">180 Jt &rarr; Target 10 M</h3>
+                <p class="text-xs text-[var(--muted-foreground,#475569)] mt-0.5">ABM &amp; Enterprise-First (4 Pilar)</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--card,#ffffff)] border border-[var(--card-border,#e2e8f0)] space-y-1">
+                <div class="flex justify-between text-xs"><span class="text-[var(--muted-foreground,#475569)]">Budget / Tahun</span><span class="font-mono font-semibold">Rp 180 jt (1,8%)</span></div>
+                <div class="flex justify-between text-xs"><span class="text-[var(--muted-foreground,#475569)]">Target Revenue</span><span class="font-mono font-semibold">Rp 10,0 M</span></div>
+                <div class="flex justify-between text-xs"><span class="text-[var(--muted-foreground,#475569)]">Porsi Inbound Mkt</span><span class="font-mono font-semibold">15% (Rp 1,5 M)</span></div>
+              </div>
+            </div>
+            <div class="text-xs px-3 py-2 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] text-[var(--muted-foreground,#475569)]">
+              <strong class="text-[var(--warning,#d97706)]">Catatan:</strong> Berat tercapai jika tim outbound &amp; partner belum kuat.
+            </div>
+          </div>
+
+          <!-- Skenario B -->
+          <div class="rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)] p-5 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]">Skenario B</span>
+                <span class="text-xs font-semibold" style="color: var(--success, #059669);">Risiko Rendah</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">180 Jt &rarr; Realistis</h3>
+                <p class="text-xs text-[var(--muted-foreground,#475569)] mt-0.5">Lean Inbound &amp; Event Engine</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--card,#ffffff)] border border-[var(--card-border,#e2e8f0)] space-y-1">
+                <div class="flex justify-between text-xs"><span class="text-[var(--muted-foreground,#475569)]">Budget / Tahun</span><span class="font-mono font-semibold">Rp 180 jt (Rp 15 jt/bln)</span></div>
+                <div class="flex justify-between text-xs"><span class="text-[var(--muted-foreground,#475569)]">Target Revenue</span><span class="font-mono font-semibold">Rp 1,1 – 2,2 M</span></div>
+                <div class="flex justify-between text-xs"><span class="text-[var(--muted-foreground,#475569)]">Est. ROAS</span><span class="font-mono font-semibold">6,0x – 12,0x</span></div>
+              </div>
+            </div>
+            <div class="text-xs px-3 py-2 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] text-[var(--muted-foreground,#475569)]">
+              <strong style="color: var(--success, #059669);">Paling Aman:</strong> Validasi funnel &amp; jaga cashflow tahun pertama.
+            </div>
+          </div>
+
+          <!-- Skenario C -->
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[var(--border,#e2e8f0)]" style="color: var(--chart-1, #2563eb);">Skenario C</span>
+                <span class="text-xs font-medium text-[var(--muted-foreground,#475569)]">Risiko Sedang</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">Ideal 900 Jt &rarr; 10 M</h3>
+                <p class="text-xs text-[var(--muted-foreground,#475569)] mt-0.5">Full-Scale Growth Engine</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--card,#ffffff)] border border-[var(--card-border,#e2e8f0)] space-y-1">
+                <div class="flex justify-between text-xs"><span class="text-[var(--muted-foreground,#475569)]">Budget / Tahun</span><span class="font-mono font-semibold">Rp 800 jt – 1 M</span></div>
+                <div class="flex justify-between text-xs"><span class="text-[var(--muted-foreground,#475569)]">Target Revenue</span><span class="font-mono font-semibold">Rp 10,0 M</span></div>
+                <div class="flex justify-between text-xs"><span class="text-[var(--muted-foreground,#475569)]">Est. ROAS</span><span class="font-mono font-semibold">~11,1x (8–10% omzet)</span></div>
+              </div>
+            </div>
+            <div class="text-xs px-3 py-2 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] text-[var(--muted-foreground,#475569)]">
+              <strong style="color: var(--chart-1, #2563eb);">Catatan:</strong> Bisa dicapai bertahap lewat skema reinvestasi (Slide 9).
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlighted Industry Benchmark Banner -->
+        <div class="border-2 border-[var(--primary,#2563eb)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm" style="background: color-mix(in srgb, var(--primary, #2563eb) 8%, var(--card, #ffffff));">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]">
+              Patokan Penting &bull; Standar Industri B2B SaaS/Tech
+            </span>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-[var(--foreground,#0f172a)] leading-snug">
+            Alokasi budget marketing yang sehat umumnya <span style="color: var(--primary, #2563eb);">8% &ndash; 15%</span> dari target omzet tahunan.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-mono font-bold text-[var(--foreground,#0f172a)]">Rp 180 jt / Rp 10 M = <span class="text-[var(--warning,#d97706)]">1,8%</span></div>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border border-[var(--border,#e2e8f0)] text-[var(--warning,#d97706)]">Jauh di bawah standar</span>
+            </div>
+            <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-mono font-bold text-[var(--foreground,#0f172a)]">Rp 900 jt / Rp 10 M = <span style="color: var(--success, #059669);">9,0%</span></div>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border border-[var(--border,#e2e8f0)]" style="color: var(--success, #059669);">Masuk standar sehat (8%&ndash;15%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: SKENARIO A DETAIL -->
+    <section class="slide" data-title="4. Skenario A (180 Jt → 10 M)">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--warning,#d97706)]">Skenario A &bull; ABM &amp; Enterprise-First</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Budget Rp 180 Juta &rarr; Target Rp 10 Miliar</h2>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">Ubah peran Rp 180 juta menjadi alat bantu <em>closing</em> proyek besar bagi tim Outbound Enterprise &amp; Partner.</p>
+        </div>
+
+        <!-- 4 Pilar Stacked Bar -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">Arsitektur 4 Pilar Sumber Omzet (Total Rp 10 Miliar)</h3>
+            <span class="text-xs font-mono text-[var(--muted-foreground,#475569)]">Marketing langsung hanya 15%</span>
+          </div>
+          <div class="w-full h-9 rounded-xl overflow-hidden flex text-xs font-bold text-white">
+            <div class="flex items-center justify-center px-1 truncate" style="width:45%; background: var(--chart-1, #2563eb);" title="Outbound 45%">45%</div>
+            <div class="flex items-center justify-center px-1 truncate" style="width:25%; background: var(--chart-2, #0891b2);" title="Partner 25%">25%</div>
+            <div class="flex items-center justify-center px-1 truncate" style="width:15%; background: var(--chart-3, #7c3aed);" title="Existing 15%">15%</div>
+            <div class="flex items-center justify-center px-1 truncate" style="width:15%; background: var(--chart-4, #ea580c);" title="Inbound 15%">15%</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] border-t-4 bg-[var(--background,#f8fafc)] p-4 space-y-2" style="border-top-color: var(--chart-1, #2563eb);">
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--chart-1, #2563eb);">Pilar 1</div>
+              <div class="text-sm font-semibold leading-snug">Tim Sales Jemput Bola (Outbound)</div>
+              <div class="text-lg font-bold font-mono tabular-nums">Rp 4,5 M <span class="text-xs font-normal text-[var(--muted-foreground,#475569)]">(45%)</span></div>
+              <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Tim sales langsung hubungi &amp; kunjungi pabrik, gudang 3PL, RS, &amp; BUMN. Target &plusmn;12&ndash;15 proyek besar (@Rp 300&ndash;400 jt).</p>
+            </div>
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] border-t-4 bg-[var(--background,#f8fafc)] p-4 space-y-2" style="border-top-color: var(--chart-2, #0891b2);">
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--chart-2, #0891b2);">Pilar 2</div>
+              <div class="text-sm font-semibold leading-snug">Jualan Lewat Partner / Reseller</div>
+              <div class="text-lg font-bold font-mono tabular-nums">Rp 2,5 M <span class="text-xs font-normal text-[var(--muted-foreground,#475569)]">(25%)</span></div>
+              <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Kerja sama bagi hasil dengan vendor ERP (SAP/Odoo/Accurate) &amp; konsultan IT. Tanpa biaya iklan di muka (komisi saat closing).</p>
+            </div>
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] border-t-4 bg-[var(--background,#f8fafc)] p-4 space-y-2" style="border-top-color: var(--chart-3, #7c3aed);">
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--chart-3, #7c3aed);">Pilar 3</div>
+              <div class="text-sm font-semibold leading-snug">Repeat Order Klien Lama</div>
+              <div class="text-lg font-bold font-mono tabular-nums">Rp 1,5 M <span class="text-xs font-normal text-[var(--muted-foreground,#475569)]">(15%)</span></div>
+              <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Tambah gudang/cabang klien eksisting + suplai rutin tag/label RFID + perpanjangan SaaS.</p>
+            </div>
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] border-t-4 bg-[var(--background,#f8fafc)] p-4 space-y-2" style="border-top-color: var(--chart-4, #ea580c);">
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--chart-4, #ea580c);">Pilar 4</div>
+              <div class="text-sm font-semibold leading-snug">Iklan &amp; Event (Budget Rp 180 Jt)</div>
+              <div class="text-lg font-bold font-mono tabular-nums">Rp 1,5 M <span class="text-xs font-normal text-[var(--muted-foreground,#475569)]">(15%)</span></div>
+              <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Pembeli baru dari Google Ads, Meta Ads, &amp; Workshop VIP (sekaligus undang prospek Pilar 1 agar cepat closing).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alokasi Budget Rp 180 Jt + Syarat -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 sm:p-5 space-y-3.5">
+            <h3 class="text-sm font-semibold">Alokasi Budget Rp 180 Juta (Fokus High-Ticket ABM)</h3>
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium">Workshop VIP / Private Demo Day (4x @Rp 20 jt)</span><span class="font-mono font-semibold">45% &bull; Rp 81 jt</span></div>
+                <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)] overflow-hidden"><div class="h-full rounded-full" style="width:45%; background: var(--chart-1, #2563eb);"></div></div>
+                <div class="text-[var(--muted-foreground,#475569)] mt-1">Khusus undangan VP/Manager dari target list tim Outbound &amp; Partner. Demo live WMS &amp; Custom.</div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium">Google Ads Exact Match (Rp 4,5 jt/bln)</span><span class="font-mono font-semibold">30% &bull; Rp 54 jt</span></div>
+                <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)] overflow-hidden"><div class="h-full rounded-full" style="width:30%; background: var(--chart-2, #0891b2);"></div></div>
+                <div class="text-[var(--muted-foreground,#475569)] mt-1">Khusus kata kunci proyek skala industri (WMS RFID, Custom RFID, pengadaan enterprise).</div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium">Meta Ads ABM &amp; Retargeting (Rp 2,25 jt/bln)</span><span class="font-mono font-semibold">15% &bull; Rp 27 jt</span></div>
+                <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)] overflow-hidden"><div class="h-full rounded-full" style="width:15%; background: var(--chart-3, #7c3aed);"></div></div>
+                <div class="text-[var(--muted-foreground,#475569)] mt-1">Upload kontak prospek outbound ke Custom Audience agar terus melihat case study Anda.</div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium">Sales Kit, Video Case Study &amp; 3x Webinar Partner</span><span class="font-mono font-semibold">10% &bull; Rp 18 jt</span></div>
+                <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)] overflow-hidden"><div class="h-full rounded-full" style="width:10%; background: var(--chart-4, #ea580c);"></div></div>
+                <div class="text-[var(--muted-foreground,#475569)] mt-1">3–4 video bukti ROI di lokasi klien + webinar co-hosted bareng partner ERP/asosiasi.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 sm:p-5 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <h3 class="text-sm font-semibold">Syarat Wajib &amp; Risiko</h3>
+              <div class="space-y-2 text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">
+                <p><strong class="text-[var(--foreground,#0f172a)]">1. Tim Sales Kuat:</strong> Minimal 3–5 B2B Enterprise AE (cold outreach, kunjungan industri, tender) + 1–2 Pre-Sales Engineer.</p>
+                <p><strong class="text-[var(--foreground,#0f172a)]">2. Naikkan Ticket Size:</strong> Bundling multi-gudang, custom software, dan kontrak consumables (ACV Rp 250–500 jt).</p>
+                <p><strong class="text-[var(--foreground,#0f172a)]">3. Disiplin ABM:</strong> Semua kontak outbound wajib masuk CRM &amp; Custom Audience Meta.</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] text-xs">
+              <span class="font-semibold text-[var(--warning,#d97706)]">Risiko Utama:</span> Tanpa tim outbound &amp; jaringan partner yang aktif, target Rp 10 M tidak bisa tertopang oleh iklan Rp 180 jt saja.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: SKENARIO B ALOKASI & KALENDER -->
+    <section class="slide" data-title="5. Skenario B (Alokasi & Q1-Q4)">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--success, #059669);">Skenario B &bull; Lean Inbound &amp; Event Engine</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Budget Rp 180 Juta (Rp 15 Jt/Bulan) — Alokasi &amp; Kalender</h2>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">Pola <strong>Always-On tipis</strong> (Google Ads + Retargeting) dipadukan <strong>Burst Periodik</strong> (Webinar 2 bulan sekali &amp; Workshop 2x/tahun).</p>
+        </div>
+
+        <!-- Alokasi Bars -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 space-y-3.5 text-xs">
+            <h3 class="text-sm font-semibold">Alokasi Tahunan Rp 180 Juta</h3>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">Google Ads (Rp 6 jt/bln &bull; ~Rp 200 rb/hari)</span><span class="font-mono font-semibold">40% &bull; Rp 72 jt</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:40%; background: var(--chart-1, #2563eb);"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">Meta Ads (Retargeting &amp; Burst Promo Event)</span><span class="font-mono font-semibold">25% &bull; Rp 45 jt</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:25%; background: var(--chart-2, #0891b2);"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">Workshop Offline (2x/thn @Rp 18 jt)</span><span class="font-mono font-semibold">20% &bull; Rp 36 jt</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:20%; background: var(--chart-3, #7c3aed);"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">Webinar Tematik (6x/thn @Rp 3 jt)</span><span class="font-mono font-semibold">10% &bull; Rp 18 jt</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:10%; background: var(--chart-4, #ea580c);"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">Konten Demo, Landing Page &amp; Tracking</span><span class="font-mono font-semibold">5% &bull; Rp 9 jt</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:5%; background: var(--chart-5, #db2777);"></div></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 space-y-3">
+            <h3 class="text-sm font-semibold">Aturan Main Budget Rp 15 Juta/Bulan</h3>
+            <ul class="text-xs text-[var(--muted-foreground,#475569)] space-y-2.5 leading-relaxed">
+              <li><strong class="text-[var(--foreground,#0f172a)]">1. Jangan Broad Match:</strong> Di Google Ads Rp 200 rb/hari wajib <em>Phrase/Exact Match</em> + negative keywords rutin (<em>skripsi, arduino, pdf, cara kerja</em>).</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">2. Jangan Cold Ads WMS di Meta:</strong> Pakai Meta khusus <em>retargeting</em> Google Ads, akuisisi peserta event, &amp; video demo Race Timing.</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">3. Database = Emas:</strong> Semua pendaftar Webinar &amp; pembeli Hardware masuk list WhatsApp/Email nurturing untuk upsell gratis.</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">4. Co-Hosting Event:</strong> Kolaborasi dengan partner ERP atau asosiasi bisa mengubah Rp 36 jt menjadi 3x Workshop.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q1-Q4 Timeline -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-semibold">Kalender Eksekusi Tahunan (Q1 – Q4)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1.5">
+              <div class="text-xs font-bold font-mono" style="color: var(--chart-1, #2563eb);">Q1 &bull; Jan – Mar</div>
+              <div class="text-sm font-semibold">Fondasi &amp; Quick Wins</div>
+              <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Setup LP, video demo scan RFID, GA4/Pixel. Google Ads fokus Hardware &amp; Aseta. <strong>Webinar #1</strong> (Audit Aset).</p>
+            </div>
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1.5">
+              <div class="text-xs font-bold font-mono" style="color: var(--chart-2, #0891b2);">Q2 &bull; Apr – Jun</div>
+              <div class="text-sm font-semibold">High-Ticket Batch 1</div>
+              <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed"><strong>Webinar #2</strong> (WMS RFID) &amp; <strong>#3</strong> (Race Timing). Gelar <strong>Workshop Offline #1</strong> untuk prospek hangat Q1–Q2.</p>
+            </div>
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1.5">
+              <div class="text-xs font-bold font-mono" style="color: var(--chart-3, #7c3aed);">Q3 &bull; Jul – Sep</div>
+              <div class="text-sm font-semibold">Optimasi &amp; Studi Kasus</div>
+              <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Audit &amp; pangkas keyword boncos. <strong>Webinar #4 &amp; #5</strong> angkat studi kasus nyata klien closing semester 1.</p>
+            </div>
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1.5">
+              <div class="text-xs font-bold font-mono" style="color: var(--chart-4, #ea580c);">Q4 &bull; Okt – Des</div>
+              <div class="text-sm font-semibold">Panen Budget Tahunan</div>
+              <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed"><strong>Workshop Offline #2</strong> di awal Q4 (momentum serapan CAPEX akhir tahun) + <strong>Webinar #6</strong> &amp; follow-up database.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: SKENARIO B PROYEKSI FUNNEL & CLOSING -->
+    <section class="slide" data-title="6. Skenario B (Proyeksi & ROAS)">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--success, #059669);">Skenario B &bull; Proyeksi Output 1 Tahun</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Funnel, Closing &amp; Rentang ROAS Realistis</h2>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">Estimasi hasil murni dari mesin marketing Rp 180 juta/tahun (di luar omzet referral/klien lama).</p>
+        </div>
+
+        <!-- Visual Funnel -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 text-center space-y-1">
+            <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground,#475569)] font-semibold">1. Traffic &amp; Registran</div>
+            <div class="text-2xl font-bold font-mono tabular-nums" style="color: var(--chart-1, #2563eb);">6.000 – 10.000</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Klik Google Ads + 400–800 pendaftar event Meta</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 text-center space-y-1">
+            <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground,#475569)] font-semibold">2. Pipeline Berkualitas (SQL)</div>
+            <div class="text-2xl font-bold font-mono tabular-nums" style="color: var(--chart-2, #0891b2);">150 – 245 SQL</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">~12–20 SQL/bulan dari Ads, Webinar &amp; Workshop</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 text-center space-y-1">
+            <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground,#475569)] font-semibold">3. Target Closing (Titik Tengah)</div>
+            <div class="text-2xl font-bold font-mono tabular-nums" style="color: var(--success, #059669);">37 Closing</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">~3 closing/bulan = <strong>Rp 1,35 Miliar (ROAS 7,5x)</strong></div>
+          </div>
+        </div>
+
+        <!-- Breakdown Table Titik Tengah -->
+        <div class="overflow-x-auto rounded-xl border border-[var(--border,#e2e8f0)]">
+          <table class="w-full text-left border-collapse min-w-[560px]">
+            <thead>
+              <tr class="bg-[var(--background,#f8fafc)] border-b border-[var(--border,#e2e8f0)] text-xs uppercase tracking-wider text-[var(--muted-foreground,#475569)]">
+                <th class="py-2.5 px-4 font-semibold">Produk</th>
+                <th class="py-2.5 px-4 font-semibold">Nilai / Closing</th>
+                <th class="py-2.5 px-4 font-semibold">Target Closing</th>
+                <th class="py-2.5 px-4 font-semibold text-right">Proyeksi Revenue</th>
+                <th class="py-2.5 px-4 font-semibold w-36">Kontribusi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border,#e2e8f0)] text-sm">
+              <tr>
+                <td class="py-2.5 px-4 font-medium">WMS RFID</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 80 jt</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums">6 closing</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums font-semibold text-right">Rp 480 jt</td>
+                <td class="py-2.5 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:35.6%; background: var(--chart-4, #ea580c);"></div></div></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">Proyek Custom RFID</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 150 jt</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums">2 closing</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums font-semibold text-right">Rp 300 jt</td>
+                <td class="py-2.5 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:22.2%; background: var(--chart-5, #db2777);"></div></div></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">Hardware &amp; Consumables</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 20 jt</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums">12 closing</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums font-semibold text-right">Rp 240 jt</td>
+                <td class="py-2.5 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:17.8%; background: var(--chart-2, #0891b2);"></div></div></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">Aseta (SaaS Aset)</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 15 jt</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums">12 closing</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums font-semibold text-right">Rp 180 jt</td>
+                <td class="py-2.5 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:13.3%; background: var(--chart-1, #2563eb);"></div></div></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">Race Timing System</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 30 jt</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums">5 closing</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums font-semibold text-right">Rp 150 jt</td>
+                <td class="py-2.5 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:11.1%; background: var(--chart-3, #7c3aed);"></div></div></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bg-[var(--background,#f8fafc)] border-t border-[var(--border,#e2e8f0)] font-bold text-sm">
+                <td class="py-3 px-4" colspan="2">Total Titik Tengah (Moderat)</td>
+                <td class="py-3 px-4 font-mono tabular-nums">37 closing</td>
+                <td class="py-3 px-4 font-mono tabular-nums text-right">Rp 1,35 Miliar</td>
+                <td class="py-3 px-4 font-mono text-xs" style="color: var(--success, #059669);">ROAS 7,5x</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- 3 Range Comparison Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4">
+            <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Konservatif (Baseline Aman)</div>
+            <div class="text-xl font-bold font-mono tabular-nums mt-1">Rp 565 Jt</div>
+            <div class="text-xs font-mono text-[var(--warning,#d97706)] mt-0.5">ROAS ~3,1x &bull; 16 closing</div>
+          </div>
+          <div class="rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)] p-4">
+            <div class="text-xs font-semibold text-[var(--primary,#2563eb)]">Moderat (Target Utama)</div>
+            <div class="text-xl font-bold font-mono tabular-nums mt-1">Rp 1,35 M</div>
+            <div class="text-xs font-mono mt-0.5" style="color: var(--success, #059669);">ROAS ~7,5x &bull; 37 closing</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4">
+            <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Optimistis (+ Repeat Order)</div>
+            <div class="text-xl font-bold font-mono tabular-nums mt-1">Rp 1,8 – 2,2 M</div>
+            <div class="text-xs font-mono mt-0.5" style="color: var(--chart-1, #2563eb);">ROAS ~10x – 12x</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: SKENARIO C (BUDGET IDEAL 900 JT) -->
+    <section class="slide" data-title="7. Skenario C (Ideal 900 Jt → 10 M)">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--chart-1, #2563eb);">Skenario C &bull; Full-Scale Growth Engine</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Budget Ideal Rp 900 Juta/Thn (Rp 75 Jt/Bln) &rarr; Rp 10 Miliar</h2>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">Marketing menjadi motor pertumbuhan utama (65–75% pipeline) dengan rentang ideal 8–10% dari target omzet (Rp 800 jt – 1 M).</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Budget Allocation 900 Jt -->
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 space-y-3.5 text-xs">
+            <h3 class="text-sm font-semibold">Alokasi Budget Rp 900 Juta / Tahun</h3>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">Google Ads Nasional (Rp 26,25 jt/bln)</span><span class="font-mono font-semibold">35% &bull; Rp 315 jt</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:35%; background: var(--chart-1, #2563eb);"></div></div>
+              <div class="text-[var(--muted-foreground,#475569)] mt-0.5">Kampanye terpisah: WMS/Custom (10 jt), Hardware (7 jt), Aseta (5 jt), Race Timing (4,25 jt).</div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">Workshop Roadshow (6x) &amp; Expo Industri</span><span class="font-mono font-semibold">25% &bull; Rp 225 jt</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:25%; background: var(--chart-2, #0891b2);"></div></div>
+              <div class="text-[var(--muted-foreground,#475569)] mt-0.5">Jakarta, Cikarang, Surabaya, Semarang, Bandung, Batam (135 jt) + 1–2 Expo (90 jt).</div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">Meta Ads + LinkedIn/YouTube (Rp 16,5 jt/bln)</span><span class="font-mono font-semibold">22% &bull; Rp 198 jt</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:22%; background: var(--chart-3, #7c3aed);"></div></div>
+              <div class="text-[var(--muted-foreground,#475569)] mt-0.5">Akuisisi 12 Webinar &amp; 6 Workshop, video demo, serta retargeting studi kasus.</div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">Konten, LP Industri &amp; CRM Automation</span><span class="font-mono font-semibold">10% &bull; Rp 90 jt</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:10%; background: var(--chart-4, #ea580c);"></div></div>
+              <div class="text-[var(--muted-foreground,#475569)] mt-0.5">Video studi kasus di lokasi klien, LP vertikal (RS, Pabrik, 3PL), CRM &amp; WA automation.</div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">Webinar Rutin Bulanan (12x @Rp 6 jt)</span><span class="font-mono font-semibold">8% &bull; Rp 72 jt</span></div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:8%; background: var(--chart-5, #db2777);"></div></div>
+              <div class="text-[var(--muted-foreground,#475569)] mt-0.5">1x/bulan dengan narasumber tamu &amp; asosiasi vertikal industri.</div>
+            </div>
+          </div>
+
+          <!-- Komposisi Closing 10 M -->
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold">Komposisi Closing Menuju Rp 10,0 M</h3>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--card,#ffffff)] border border-[var(--border,#e2e8f0)]">800–1.200 SQL</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border,#e2e8f0)] text-[var(--muted-foreground,#475569)]">
+                      <th class="py-2 font-semibold">Produk (ACV Bundling)</th>
+                      <th class="py-2 font-semibold text-center">Qty</th>
+                      <th class="py-2 font-semibold text-right">Revenue</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--card-border,#e2e8f0)]">
+                    <tr><td class="py-2 font-medium">Custom RFID (@Rp 200 jt)</td><td class="py-2 text-center font-mono">18</td><td class="py-2 text-right font-mono font-semibold">Rp 3,60 M</td></tr>
+                    <tr><td class="py-2 font-medium">WMS RFID (@Rp 100 jt)</td><td class="py-2 text-center font-mono">26</td><td class="py-2 text-right font-mono font-semibold">Rp 2,60 M</td></tr>
+                    <tr><td class="py-2 font-medium">Hardware &amp; Tag (@Rp 25 jt)</td><td class="py-2 text-center font-mono">72</td><td class="py-2 text-right font-mono font-semibold">Rp 1,80 M</td></tr>
+                    <tr><td class="py-2 font-medium">Aseta (@Rp 17 jt)</td><td class="py-2 text-center font-mono">60</td><td class="py-2 text-right font-mono font-semibold">Rp 1,02 M</td></tr>
+                    <tr><td class="py-2 font-medium">Race Timing (@Rp 35 jt)</td><td class="py-2 text-center font-mono">28</td><td class="py-2 text-right font-mono font-semibold">Rp 0,98 M</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr class="border-t border-[var(--border,#e2e8f0)] font-bold">
+                      <td class="py-2.5">Total (~17 closing/bln)</td>
+                      <td class="py-2.5 text-center font-mono">204</td>
+                      <td class="py-2.5 text-right font-mono" style="color: var(--success, #059669);">Rp 10,0 M (11,1x)</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] text-xs space-y-1">
+              <div class="font-semibold text-[var(--foreground,#0f172a)]">Kesiapan Tim Wajib (Skenario C)</div>
+              <p class="text-[var(--muted-foreground,#475569)] leading-relaxed">
+                <strong>Marketing (2–3 org):</strong> Performance Marketer, Event &amp; Content, Video/Creative.<br/>
+                <strong>Sales &amp; Pre-Sales (6–10 org):</strong> 1–2 SDR (SLA &lt;15 mnt), 4–6 AE (pisahkan tim High-Ticket vs Fast-Moving), 2–3 Pre-Sales Engineer.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: BENCHMARK ROAS -->
+    <section class="slide" data-title="8. Benchmark ROAS">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Evaluasi Kinerja Iklan</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Benchmark ROAS Sehat &amp; Pendorong Lonjakan ROAS</h2>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">ROAS 9x di tahun pertama bukan batas atas. Pada bisnis SaaS + RFID, ROAS 15x–25x+ sangat mungkin tercapai.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Healthy ROAS by Product -->
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 space-y-4">
+            <h3 class="text-sm font-semibold">Target ROAS Sehat per Kategori Produk</h3>
+            <div class="space-y-3.5 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium">SaaS (Aseta, WMS, Race Timing)</span><span class="font-mono font-bold" style="color: var(--success, #059669);">4x – 6x</span></div>
+                <div class="w-full h-3 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:35%; background: var(--success, #059669);"></div></div>
+                <div class="text-[var(--muted-foreground,#475569)] mt-1">Tahun ke-2 ada perpanjangan (recurring) dengan biaya iklan Rp 0.</div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium">Proyek Custom RFID</span><span class="font-mono font-bold" style="color: var(--chart-1, #2563eb);">5x – 8x</span></div>
+                <div class="w-full h-3 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:50%; background: var(--chart-1, #2563eb);"></div></div>
+                <div class="text-[var(--muted-foreground,#475569)] mt-1">Tiket besar (150 jt+) membuat lonjakan 10x–20x sangat mudah terjadi.</div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium">Hardware &amp; Consumables</span><span class="font-mono font-bold" style="color: var(--warning, #d97706);">8x – 12x+</span></div>
+                <div class="w-full h-3 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:80%; background: var(--warning, #d97706);"></div></div>
+                <div class="text-[var(--muted-foreground,#475569)] mt-1">Ideal sebagai pintu masuk repeat order &amp; upsell ke solusi WMS.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Blended ROAS Tiers -->
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 space-y-3">
+            <h3 class="text-sm font-semibold">Tier Evaluasi Blended ROAS (Tahun Pertama)</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)]">
+                <div><span class="font-mono font-bold text-[var(--error,#dc2626)]">&lt; 3x</span> <span class="text-[var(--muted-foreground,#475569)]">(&lt; Rp 540 jt)</span></div>
+                <span class="font-semibold text-[var(--error,#dc2626)]">Lampu Kuning &mdash; Audit Funnel</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)]">
+                <div><span class="font-mono font-bold" style="color: var(--success, #059669);">4x – 6x</span> <span class="text-[var(--muted-foreground,#475569)]">(Rp 720 jt – 1,08 M)</span></div>
+                <span class="font-semibold" style="color: var(--success, #059669);">Sehat &amp; Aman (Baseline B2B)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)]">
+                <div><span class="font-mono font-bold" style="color: var(--chart-1, #2563eb);">7x – 12x</span> <span class="text-[var(--muted-foreground,#475569)]">(Rp 1,26 – 2,16 M)</span></div>
+                <span class="font-semibold" style="color: var(--chart-1, #2563eb);">Sangat Kuat</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)]">
+                <div><span class="font-mono font-bold" style="color: var(--chart-5, #db2777);">15x – 25x+</span> <span class="text-[var(--muted-foreground,#475569)]">(Rp 2,7 – 4,5 M+)</span></div>
+                <span class="font-semibold" style="color: var(--chart-5, #db2777);">High-Performing B2B</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Drivers > 15x -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1">
+            <div class="text-xs font-bold text-[var(--primary,#2563eb)]">01 &bull; Efek &ldquo;Whale Deal&rdquo;</div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">1 klien korporasi pasang WMS RFID di 3–5 gudang sekaligus (Rp 300–500 jt) langsung melipatgandakan ROAS tahunan.</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1">
+            <div class="text-xs font-bold text-[var(--primary,#2563eb)]">02 &bull; Repeat Order &amp; LTV:CAC</div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Klien aktif terus membeli tag/label RFID rutin &amp; perpanjang SaaS. Pantau <strong>LTV:CAC (&ge; 3:1 hingga 5:1)</strong>, bukan hanya closing pertama.</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1">
+            <div class="text-xs font-bold text-[var(--primary,#2563eb)]">03 &bull; Upsell Tanpa Biaya Iklan</div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Klien yang awalnya beli Aseta (15 jt) atau Hardware (20 jt) lalu upgrade ke WMS (80 jt) atau Custom (150 jt) menaikkan ROAS tanpa tambah budget iklan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: INTERACTIVE SIMULATOR (JEMBATAN B -> C) -->
+    <section class="slide" data-title="9. Simulator Reinvestasi">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Rekomendasi Terbaik &bull; Cara Sederhana Membesarkan Budget</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">&ldquo;Jembatan dari B ke C&rdquo;: Simulasi Reinvestasi Dinamis</h2>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">Tidak perlu menyiapkan Rp 900 juta di depan. Cukup mulai dari Rp 180 juta, lalu biarkan hasil penjualan membiayai tambahan budget kuartal berikutnya.</p>
+        </div>
+
+        <!-- Simple 3-Step Visual Flow -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3.5 space-y-1">
+            <div class="text-xs font-bold" style="color: var(--chart-1, #2563eb);">1. Mulai Aman (Q1)</div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)]">Pakai modal awal Rp 45 jt/kuartal (dari Rp 180 jt/thn).</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3.5 space-y-1">
+            <div class="text-xs font-bold" style="color: var(--chart-2, #0891b2);">2. Sisihkan Hasil Jualan</div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)]">Setiap ada omzet masuk, sisihkan misal 10% untuk tambah budget iklan.</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3.5 space-y-1">
+            <div class="text-xs font-bold" style="color: var(--success, #059669);">3. Budget Tumbuh Sendiri (Q2&ndash;Q4)</div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)]">Skala iklan membesar dari omzet sendiri, tanpa keluar modal besar di depan.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Controls -->
+          <div class="lg:col-span-5 rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 space-y-4">
+            <div class="space-y-2.5">
+              <h3 class="text-sm font-semibold">Atur Simulasi Anda</h3>
+              <div class="flex flex-wrap gap-2">
+                <button id="presetSafeBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] hover:border-[var(--primary,#2563eb)] cursor-pointer transition">Mode Aman: 180 jt &bull; 10% &bull; 8x</button>
+                <button id="presetAggBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] hover:border-[var(--primary,#2563eb)] cursor-pointer transition">Mode Agresif: 180 jt &bull; 15% &bull; 11x</button>
+              </div>
+            </div>
+
+            <label class="block space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-[var(--muted-foreground,#475569)]">Modal Awal 1 Tahun</span>
+                <span id="valInitBudget" class="font-mono font-bold text-[var(--foreground,#0f172a)]">Rp 180 jt</span>
+              </div>
+              <input id="simInitBudget" type="range" min="100" max="500" step="10" value="180" class="w-full accent-[var(--primary,#2563eb)] cursor-pointer" />
+              <div class="flex justify-between text-xs text-[var(--muted-foreground,#475569)]"><span>Rp 100 jt</span><span>Rp 500 jt</span></div>
+            </label>
+
+            <label class="block space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-[var(--muted-foreground,#475569)]">Sisihkan % Omzet untuk Iklan</span>
+                <span id="valReinvest" class="font-mono font-bold text-[var(--foreground,#0f172a)]">10%</span>
+              </div>
+              <input id="simReinvest" type="range" min="0" max="20" step="1" value="10" class="w-full accent-[var(--primary,#2563eb)] cursor-pointer" />
+              <div class="flex justify-between text-xs text-[var(--muted-foreground,#475569)]"><span>0% (Tetap)</span><span>20% (Agresif)</span></div>
+            </label>
+
+            <label class="block space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-[var(--muted-foreground,#475569)]">Target ROAS (Omzet per 1x Budget)</span>
+                <span id="valRoas" class="font-mono font-bold text-[var(--foreground,#0f172a)]">8,0x</span>
+              </div>
+              <input id="simRoas" type="range" min="4" max="15" step="0.5" value="8" class="w-full accent-[var(--primary,#2563eb)] cursor-pointer" />
+              <div class="flex justify-between text-xs text-[var(--muted-foreground,#475569)]"><span>4,0x (Konservatif)</span><span>15,0x (Tinggi)</span></div>
+            </label>
+          </div>
+
+          <!-- Output Visual -->
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4">
+                <div class="text-xs text-[var(--muted-foreground,#475569)]">Total Budget Terpakai (1 Tahun)</div>
+                <div id="outTotalBudget" class="text-2xl font-bold font-mono tabular-nums mt-1">Rp 0 jt</div>
+              </div>
+              <div class="rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)] p-4">
+                <div class="text-xs font-semibold text-[var(--primary,#2563eb)]">Total Estimasi Omzet 1 Tahun</div>
+                <div id="outTotalRev" class="text-2xl font-bold font-mono tabular-nums mt-1" style="color: var(--success, #059669);">Rp 0 M</div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 flex-1 space-y-3">
+              <div class="grid grid-cols-12 gap-2 text-xs font-semibold text-[var(--muted-foreground,#475569)] pb-2 border-b border-[var(--card-border,#e2e8f0)]">
+                <div class="col-span-2">Kuartal</div>
+                <div class="col-span-4 text-right">Budget Marketing</div>
+                <div class="col-span-6 text-right">Estimasi Omzet</div>
+              </div>
+              <div id="simBars" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: ACTION PLAN 30 HARI -->
+    <section class="slide" data-title="10. Action Plan 30 Hari">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Next Steps</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Action Plan 30 Hari Pertama</h2>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">Empat langkah prioritas untuk langsung memulai eksekusi secara terukur tanpa membakar budget.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] font-mono font-bold text-xs flex items-center justify-center">01</span>
+              <h3 class="text-sm font-bold">Landing Page, Video Demo &amp; Tracking</h3>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Buat landing page terpisah per kategori produk (Aseta, Hardware, Race Timing, WMS/Custom), rekam video bukti <em>real-time</em> (misal stock opname 500 barang dalam 10 detik), dan pasang GA4, Meta Pixel, serta CRM sederhana.</p>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] font-mono font-bold text-xs flex items-center justify-center">02</span>
+              <h3 class="text-sm font-bold">Google Ads Exact/Phrase Match Ketat</h3>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Aktifkan kampanye Search prioritas <em>high-intent</em> (Hardware RFID, Aseta, Race Timing, WMS) dengan budget awal Rp 200 rb/hari. Wajib tambahkan <strong>Negative Keywords</strong> tiap minggu agar klik tidak terbuang.</p>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] font-mono font-bold text-xs flex items-center justify-center">03</span>
+              <h3 class="text-sm font-bold">Kunci Jadwal Webinar #1 &amp; Workshop Q2</h3>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Tetapkan tanggal Webinar #1 (topik cepat: efisiensi audit aset/gudang) dan mulai penjajakan co-host partner ERP/asosiasi untuk Workshop Offline #1. Wajibkan form filter jabatan &amp; jumlah aset/SKU.</p>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] font-mono font-bold text-xs flex items-center justify-center">04</span>
+              <h3 class="text-sm font-bold">SLA Sales &lt;15 Menit &amp; Aturan Reinvestasi</h3>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">Terapkan SLA respon lead maksimal 15–30 menit di jam kerja. Sepakati aturan manajemen: setiap omzet baru yang masuk disisihkan <strong>8%–10%</strong> untuk memperkuat budget marketing kuartal berikutnya.</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-sm font-bold">Keputusan Utama yang Perlu Disepakati Tim</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Pilih baseline eksekusi (<strong>Skenario B</strong> sebagai uji validasi + bangun pondasi Outbound <strong>Skenario A</strong>), lalu evaluasi target SQL &amp; closing di akhir Q1.</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="goToSimBtn" type="button" class="text-xs font-semibold px-3.5 py-2 rounded-lg bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] hover:opacity-90 cursor-pointer">Buka Simulator</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Footer -->
+  <footer class="no-print sticky bottom-0 z-20 bg-[var(--card,#ffffff)]/95 backdrop-blur border-t border-[var(--border,#e2e8f0)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <button id="prevBtn" type="button" class="text-xs sm:text-sm font-medium px-4 py-2 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] hover:bg-[var(--content,#f1f5f9)] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        Sebelumnya
+      </button>
+
+      <div id="footerTitle" class="text-xs text-[var(--muted-foreground,#475569)] truncate hidden sm:block">1. Cover</div>
+
+      <button id="nextBtn" type="button" class="text-xs sm:text-sm font-medium px-4 py-2 rounded-lg bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer flex items-center gap-1.5">
+        Berikutnya
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      const pillBar = document.getElementById('pillBar');
+      const slideCounter = document.getElementById('slideCounter');
+      const progressBar = document.getElementById('progressBar');
+      const footerTitle = document.getElementById('footerTitle');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const printBtn = document.getElementById('printBtn');
+      const goToSimBtn = document.getElementById('goToSimBtn');
+
+      // Build clickable slide pills
+      const pills = slides.map((s, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = s.dataset.title || ('Slide ' + (idx + 1));
+        btn.className = 'text-xs px-2.5 py-1 rounded-md border transition cursor-pointer shrink-0';
+        btn.addEventListener('click', () => goTo(idx));
+        pillBar.appendChild(btn);
+        return btn;
+      });
+
+      function goTo(index) {
+        if (index < 0 || index >= total) return;
+        current = index;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        pills.forEach((p, i) => {
+          if (i === current) {
+            p.className = 'text-xs px-2.5 py-1 rounded-md border border-[var(--primary,#2563eb)] bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] font-semibold transition cursor-pointer shrink-0';
+            p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } else {
+            p.className = 'text-xs px-2.5 py-1 rounded-md border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] text-[var(--muted-foreground,#475569)] hover:text-[var(--foreground,#0f172a)] transition cursor-pointer shrink-0';
+          }
+        });
+        slideCounter.textContent = (current + 1) + ' / ' + total;
+        progressBar.style.width = (((current + 1) / total) * 100) + '%';
+        footerTitle.textContent = slides[current].dataset.title || ('Slide ' + (current + 1));
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+      printBtn.addEventListener('click', () => window.print());
+      if (goToSimBtn) {
+        goToSimBtn.addEventListener('click', () => goTo(8));
+      }
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button') return;
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goTo(current - 1);
+        }
+      });
+
+      // Interactive Reinvestment Simulator (Slide 9)
+      const simInitBudget = document.getElementById('simInitBudget');
+      const simReinvest = document.getElementById('simReinvest');
+      const simRoas = document.getElementById('simRoas');
+      const presetSafeBtn = document.getElementById('presetSafeBtn');
+      const presetAggBtn = document.getElementById('presetAggBtn');
+
+      const valInitBudget = document.getElementById('valInitBudget');
+      const valReinvest = document.getElementById('valReinvest');
+      const valRoas = document.getElementById('valRoas');
+      const outTotalBudget = document.getElementById('outTotalBudget');
+      const outTotalRev = document.getElementById('outTotalRev');
+      const simBars = document.getElementById('simBars');
+
+      function fmtJuta(val) {
+        if (val >= 1000) {
+          return 'Rp ' + (val / 1000).toFixed(2).replace('.', ',') + ' M';
+        }
+        return 'Rp ' + Math.round(val).toLocaleString('id-ID') + ' jt';
+      }
+
+      function updateSimulator() {
+        const initYearly = parseFloat(simInitBudget.value);
+        const reinvestPct = parseFloat(simReinvest.value) / 100;
+        const roas = parseFloat(simRoas.value);
+
+        valInitBudget.textContent = 'Rp ' + initYearly.toLocaleString('id-ID') + ' jt';
+        valReinvest.textContent = simReinvest.value + '%';
+        valRoas.textContent = roas.toFixed(1).replace('.', ',') + 'x';
+
+        const baseQ = initYearly / 4;
+        const quarters = [];
+        let prevRev = 0;
+        let totalB = 0;
+        let totalR = 0;
+
+        for (let q = 1; q <= 4; q++) {
+          const b = q === 1 ? baseQ : baseQ + (prevRev * reinvestPct);
+          const r = b * roas;
+          quarters.push({ label: 'Q' + q, budget: b, rev: r });
+          prevRev = r;
+          totalB += b;
+          totalR += r;
+        }
+
+        outTotalBudget.textContent = fmtJuta(totalB);
+        outTotalRev.textContent = fmtJuta(totalR);
+
+        const maxVal = Math.max(...quarters.map(d => d.rev), 100);
+        simBars.innerHTML = quarters.map(d => {
+          const rPct = Math.max((d.rev / maxVal) * 100, 6);
+          return (
+            '<div class="space-y-1.5">' +
+              '<div class="grid grid-cols-12 gap-2 items-center text-xs">' +
+                '<div class="col-span-2 font-bold font-mono">' + d.label + '</div>' +
+                '<div class="col-span-4 text-right font-mono tabular-nums text-[var(--foreground,#0f172a)]">' + fmtJuta(d.budget) + '</div>' +
+                '<div class="col-span-6 text-right font-mono tabular-nums font-bold" style="color: var(--success, #059669);">' + fmtJuta(d.rev) + '</div>' +
+              '</div>' +
+              '<div class="w-full h-2.5 rounded-full bg-[var(--border,#e2e8f0)] overflow-hidden">' +
+                '<div class="h-full rounded-full transition-all duration-200" style="width:' + rPct.toFixed(1) + '%; background: var(--primary, #2563eb);"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      simInitBudget.addEventListener('input', updateSimulator);
+      simReinvest.addEventListener('input', updateSimulator);
+      simRoas.addEventListener('input', updateSimulator);
+      presetSafeBtn.addEventListener('click', () => {
+        simInitBudget.value = 180;
+        simReinvest.value = 10;
+        simRoas.value = 8;
+        updateSimulator();
+      });
+      presetAggBtn.addEventListener('click', () => {
+        simInitBudget.value = 180;
+        simReinvest.value = 15;
+        simRoas.value = 11;
+        updateSimulator();
+      });
+
+      updateSimulator();
+      goTo(0);
+    })();
+  </script>
+</body>
+</html>
