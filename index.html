@@ -91,7 +91,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="slideCounter" class="text-xs font-mono tabular-nums px-2.5 py-1 rounded-md border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] text-[var(--muted-foreground,#475569)]">1 / 12</span>
+        <span id="slideCounter" class="text-xs font-mono tabular-nums px-2.5 py-1 rounded-md border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] text-[var(--muted-foreground,#475569)]">1 / 14</span>
         <button id="printBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] hover:bg-[var(--content,#f1f5f9)] text-[var(--foreground,#0f172a)] transition cursor-pointer flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
           <span class="hidden sm:inline">Cetak / PDF</span>
@@ -500,8 +500,317 @@
       </div>
     </section>
 
-    <!-- SLIDE 4: PRODUCT-CHANNEL FIT -->
-    <section class="slide" data-title="4. Product-Channel Fit">
+    <!-- SLIDE 4: PERFORMA FUNNEL AKTUAL 2026 (ASETA VS WMS) -->
+    <section class="slide" data-title="4. Funnel Aseta vs WMS">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Bedah Funnel Akuisisi 2026</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Performa Funnel Aktual 2026: Aseta vs WMS</h2>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">Biaya per lead sangat murah (Rp 31–44 rb), namun kebocoran ekstrem terjadi pada tahap Lead &rarr; Meeting dan Quotation &rarr; Closing.</p>
+        </div>
+
+        <!-- 4 KPI Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
+            <div class="text-xs font-medium text-[var(--muted-foreground,#475569)]">Total Leads SaaS</div>
+            <div class="text-xl font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">3.739</div>
+            <div class="text-[11px] text-[var(--muted-foreground,#475569)]">Aseta 1.991 &bull; WMS 1.748</div>
+            <div class="pt-0.5 text-xs font-semibold" style="color: var(--primary, #2563eb);">CPL ~Rp 31–44 rb / lead</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
+            <div class="text-xs font-medium text-[var(--muted-foreground,#475569)]">Total Meeting</div>
+            <div class="text-xl font-bold font-mono tabular-nums" style="color: var(--warning, #d97706);">141</div>
+            <div class="text-[11px] text-[var(--muted-foreground,#475569)]">Aseta 77 (3,9%) &bull; WMS 64 (3,7%)</div>
+            <div class="pt-0.5 text-xs font-semibold" style="color: var(--error, #dc2626);">96,2% gugur sebelum meeting</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
+            <div class="text-xs font-medium text-[var(--muted-foreground,#475569)]">Total Quotation</div>
+            <div class="text-xl font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">120</div>
+            <div class="text-[11px] text-[var(--muted-foreground,#475569)]">Aseta 52 (+23 trial) &bull; WMS 68 quote</div>
+            <div class="pt-0.5 text-xs font-semibold" style="color: var(--warning, #d97706);">WMS: Quote &gt; Meeting (106,3%)</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
+            <div class="text-xs font-medium text-[var(--muted-foreground,#475569)]">Closing (Quote &rarr; New)</div>
+            <div class="text-xl font-bold font-mono tabular-nums" style="color: var(--error, #dc2626);">6,7%</div>
+            <div class="text-[11px] text-[var(--muted-foreground,#475569)]">8 new user (End-to-End 0,21%)</div>
+            <div class="pt-0.5 text-xs font-semibold text-[var(--muted-foreground,#475569)]">Aseta <span style="color: var(--warning, #d97706);">11,5%</span> &bull; WMS <span style="color: var(--error, #dc2626);">2,9%</span></div>
+          </div>
+        </div>
+
+        <!-- Head-to-Head Funnel Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Aseta Funnel Card -->
+          <div class="rounded-xl border-2 p-4 space-y-2.5 bg-[var(--background,#f8fafc)]" style="border-color: var(--error, #dc2626);">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-[var(--foreground,#0f172a)]">Funnel Aseta</h3>
+                <p class="text-[11px] text-[var(--muted-foreground,#475569)]">Budget Rp 88,2 jt &bull; Rev Rp 158,5 jt &bull; ROAS 1,7x</p>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0" style="background: rgba(220,38,38,0.12); color: var(--error, #dc2626);">BOCOR ATAS &amp; BAWAH</span>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold">1. Total Leads Masuk</span>
+                  <span class="font-mono font-bold tabular-nums">1.991 <span class="text-[10px] font-normal text-[var(--muted-foreground,#475569)]">(100%)</span></span>
+                </div>
+                <div class="w-full h-3 rounded-md bg-[var(--border,#e2e8f0)] overflow-hidden">
+                  <div class="h-full rounded-md" style="width: 100%; background: var(--primary, #2563eb);"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold">2. Meeting Terjadi</span>
+                  <span class="font-mono font-bold tabular-nums" style="color: var(--error, #dc2626);">77 <span class="text-[10px] font-semibold">(3,9% dr leads)</span></span>
+                </div>
+                <div class="w-full h-3 rounded-md bg-[var(--border,#e2e8f0)] overflow-hidden">
+                  <div class="h-full rounded-md" style="width: 12%; background: var(--warning, #d97706);"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold">3. Trial Aktif</span>
+                  <span class="font-mono font-bold tabular-nums">23 <span class="text-[10px] font-normal text-[var(--muted-foreground,#475569)]">(29,9% dr meeting)</span></span>
+                </div>
+                <div class="w-full h-3 rounded-md bg-[var(--border,#e2e8f0)] overflow-hidden">
+                  <div class="h-full rounded-md" style="width: 7%; background: #6366f1;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold">4. Quotation Terkirim</span>
+                  <span class="font-mono font-bold tabular-nums">52 <span class="text-[10px] font-normal text-[var(--muted-foreground,#475569)]">(67,5% dr meeting)</span></span>
+                </div>
+                <div class="w-full h-3 rounded-md bg-[var(--border,#e2e8f0)] overflow-hidden">
+                  <div class="h-full rounded-md" style="width: 9%; background: #0ea5e9;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold">5. New User (Closing)*</span>
+                  <span class="font-mono font-bold tabular-nums" style="color: var(--success, #059669);">6 <span class="text-[10px] font-semibold">(11,5% dr quote &bull; 26,1% dr trial)</span></span>
+                </div>
+                <div class="w-full h-3 rounded-md bg-[var(--border,#e2e8f0)] overflow-hidden">
+                  <div class="h-full rounded-md" style="width: 3%; background: var(--success, #059669);"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[11px]">
+              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5 px-2">
+                <div class="text-[10px] text-[var(--muted-foreground,#475569)]">CPL Aktual</div>
+                <div class="font-bold font-mono tabular-nums">~Rp 44 rb</div>
+              </div>
+              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5 px-2">
+                <div class="text-[10px] text-[var(--muted-foreground,#475569)]">Cost / Meeting</div>
+                <div class="font-bold font-mono tabular-nums">~Rp 1,15 jt</div>
+              </div>
+              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5 px-2">
+                <div class="text-[10px] text-[var(--muted-foreground,#475569)]">Lead &rarr; Closing</div>
+                <div class="font-bold font-mono tabular-nums" style="color: var(--error, #dc2626);">0,30%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WMS Funnel Card -->
+          <div class="rounded-xl border-2 p-4 space-y-2.5 bg-[var(--background,#f8fafc)]" style="border-color: var(--warning, #d97706);">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-[var(--foreground,#0f172a)]">Funnel WMS</h3>
+                <p class="text-[11px] text-[var(--muted-foreground,#475569)]">Budget Rp 54,7 jt &bull; Rev Rp 676,6 jt &bull; ROAS 12x</p>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">ANOMALI QUOTE &gt; MEETING</span>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold">1. Total Leads Masuk</span>
+                  <span class="font-mono font-bold tabular-nums">1.748 <span class="text-[10px] font-normal text-[var(--muted-foreground,#475569)]">(100%)</span></span>
+                </div>
+                <div class="w-full h-3 rounded-md bg-[var(--border,#e2e8f0)] overflow-hidden">
+                  <div class="h-full rounded-md" style="width: 100%; background: var(--primary, #2563eb);"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold">2. Meeting Terjadi</span>
+                  <span class="font-mono font-bold tabular-nums" style="color: var(--error, #dc2626);">64 <span class="text-[10px] font-semibold">(3,7% dr leads)</span></span>
+                </div>
+                <div class="w-full h-3 rounded-md bg-[var(--border,#e2e8f0)] overflow-hidden">
+                  <div class="h-full rounded-md" style="width: 11%; background: var(--warning, #d97706);"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold">3. Quotation Sent</span>
+                  <span class="font-mono font-bold tabular-nums" style="color: var(--warning, #d97706);">68 <span class="text-[10px] font-semibold">(106,3% dr meeting!)</span></span>
+                </div>
+                <div class="w-full h-3 rounded-md bg-[var(--border,#e2e8f0)] overflow-hidden">
+                  <div class="h-full rounded-md" style="width: 13%; background: #f59e0b;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold">4. New User (Closing)*</span>
+                  <span class="font-mono font-bold tabular-nums" style="color: var(--error, #dc2626);">2 <span class="text-[10px] font-semibold">(2,9% dr quote &bull; 3,1% dr meeting)</span></span>
+                </div>
+                <div class="w-full h-3 rounded-md bg-[var(--border,#e2e8f0)] overflow-hidden">
+                  <div class="h-full rounded-md" style="width: 2%; background: var(--success, #059669);"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-lg border p-2 text-[11px] leading-snug" style="background: rgba(217,119,6,0.08); border-color: rgba(217,119,6,0.35);">
+              <strong>Catatan Anomali WMS:</strong> Jumlah quotation (<strong>68</strong>) melebihi meeting (<strong>64</strong>) &amp; tanpa tahap trial khusus. Indikasi kuat <em>quote-dumping</em> (kirim harga tanpa discovery/meeting) atau revisi multi-quote.
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-0.5 text-center text-[11px]">
+              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5 px-2">
+                <div class="text-[10px] text-[var(--muted-foreground,#475569)]">CPL Aktual</div>
+                <div class="font-bold font-mono tabular-nums">~Rp 31 rb</div>
+              </div>
+              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5 px-2">
+                <div class="text-[10px] text-[var(--muted-foreground,#475569)]">Cost / Meeting</div>
+                <div class="font-bold font-mono tabular-nums">~Rp 854 rb</div>
+              </div>
+              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5 px-2">
+                <div class="text-[10px] text-[var(--muted-foreground,#475569)]">Lead &rarr; Closing</div>
+                <div class="font-bold font-mono tabular-nums" style="color: var(--error, #dc2626);">0,11%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive Insight Callout -->
+        <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 flex items-start gap-3">
+          <div class="w-2 self-stretch rounded-full shrink-0" style="background: var(--error, #dc2626);"></div>
+          <div class="space-y-0.5 text-xs text-[var(--foreground,#0f172a)] leading-relaxed">
+            <p><strong>2 Kebocoran Besar Simultan:</strong> (1) <strong>Top-of-Funnel:</strong> 3.739 leads hanya menghasilkan 141 meeting (<strong>96,2% gugur</strong>). (2) <strong>Bottom-of-Funnel:</strong> <strong>97,1% quotation WMS</strong> (66 dari 68) dan <strong>88,5% quotation Aseta</strong> (46 dari 52) gagal closing.</p>
+            <p class="text-[10px] text-[var(--muted-foreground,#475569)]">*Jumlah New User merujuk realisasi user Slide 3 (Aseta +6, WMS +2). Rasio bar divisualisasikan proporsional non-linear untuk keterbacaan tahap bawah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: EVALUASI BOTTLENECK MARKETING VS SALES -->
+    <section class="slide" data-title="5. Evaluasi Marketing vs Sales">
+      <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Audit Kinerja Lintas Tim</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Evaluasi Bottleneck: Sisi Marketing vs Sales</h2>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">Kebocoran bukan kesalahan satu tim saja: Marketing bermasalah di kualitas lead, Sales di proses discovery &amp; closing, plus retensi produk di Aseta.</p>
+        </div>
+
+        <!-- 2-Column Marketing vs Sales -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Kolom Kiri: Marketing -->
+          <div class="rounded-xl border-2 p-4 space-y-2.5 bg-[var(--background,#f8fafc)]" style="border-color: var(--primary, #2563eb);">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-[var(--foreground,#0f172a)]">Evaluasi Sisi Marketing</h3>
+                <p class="text-[11px] text-[var(--muted-foreground,#475569)]">Top-of-Funnel &bull; Lead &rarr; Meeting hanya 3,7%–3,9%</p>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0" style="background: rgba(37,99,235,0.12); color: var(--primary, #2563eb);">KUALITAS &amp; FILTER ICP</span>
+            </div>
+
+            <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-2.5 text-[11px]">
+              <strong class="text-[var(--foreground,#0f172a)]">Bukti Data:</strong> 3.739 leads masuk (CPL Rp 31–44 rb), namun hanya <strong>141</strong> yang sampai meeting (Aseta 77, WMS 64). Artinya <strong>3.598 leads (96,2%)</strong> tidak terkonversi.
+            </div>
+
+            <div class="space-y-1.5 text-xs">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground,#475569)]">Yang Perlu Dievaluasi</div>
+              <ul class="space-y-1.5 text-[11px] text-[var(--foreground,#0f172a)] leading-snug">
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--primary, #2563eb);">1.</span><span><strong>Jebakan CPL murah:</strong> Kampanye mengejar volume via <em>broad targeting</em> / <em>instant form</em> sehingga banyak lead non-B2B atau pencari kerja/tugas.</span></li>
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--primary, #2563eb);">2.</span><span><strong>Tanpa qualification form:</strong> Belum memfilter jabatan pengambil keputusan, skala perusahaan, serta jumlah aset/SKU sebelum masuk ke tim Sales.</span></li>
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--primary, #2563eb);">3.</span><span><strong>Messaging &amp; ekspektasi harga:</strong> Konten iklan belum menyaring kesesuaian investasi B2B, sehingga prospek mundur saat mendengar skema implementasi.</span></li>
+              </ul>
+            </div>
+
+            <div class="space-y-1.5 text-xs pt-0.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--success, #059669);">Aksi Wajib Marketing</div>
+              <ul class="space-y-1.5 text-[11px] text-[var(--foreground,#0f172a)] leading-snug">
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span>Ubah KPI utama dari jumlah lead ke <strong>SQL / Meeting Qualified &amp; Cost per Meeting</strong>.</span></li>
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span>Wajibkan filter ICP + kisaran investasi/profil klien di landing page (kurangi sampah lead).</span></li>
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span>Audit adset/channel: <strong>matikan kampanye</strong> yang cetak ratusan lead tapi 0 meeting.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Sales -->
+          <div class="rounded-xl border-2 p-4 space-y-2.5 bg-[var(--background,#f8fafc)]" style="border-color: var(--warning, #d97706);">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-[var(--foreground,#0f172a)]">Evaluasi Sisi Sales</h3>
+                <p class="text-[11px] text-[var(--muted-foreground,#475569)]">Mid–Bottom Funnel &bull; Quote &rarr; Closing WMS 2,9% &bull; Aseta 11,5%</p>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">DISCOVERY &amp; CLOSING</span>
+            </div>
+
+            <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-2.5 text-[11px]">
+              <strong class="text-[var(--foreground,#0f172a)]">Bukti Data:</strong> WMS kirim <strong>68 quotation</strong> (&gt;64 meeting) tapi hanya <strong>2 closing (2,9%)</strong>. Aseta punya 52 quote &amp; 23 trial namun hanya <strong>6 closing (11,5%)</strong>.
+            </div>
+
+            <div class="space-y-1.5 text-xs">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground,#475569)]">Yang Perlu Dievaluasi</div>
+              <ul class="space-y-1.5 text-[11px] text-[var(--foreground,#0f172a)] leading-snug">
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--warning, #d97706);">1.</span><span><strong>Quote-dumping tanpa discovery:</strong> Di WMS, quotation dikirim melebihi jumlah meeting &mdash; indikasi kirim harga buta tanpa kualifikasi BANT/MEDDIC.</span></li>
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--warning, #d97706);">2.</span><span><strong>Beban screening merusak SLA:</strong> Sales kelelahan memilah 3.739 raw leads sehingga respon ke prospek panas menjadi lambat dan peluang hilang.</span></li>
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--warning, #d97706);">3.</span><span><strong>Trial &amp; follow-up lemah:</strong> Konversi trial Aseta (23&rarr;6) kurang <em>guided onboarding</em>, dan 112 quotation kalah belum memiliki audit <em>win-loss</em> terstruktur.</span></li>
+              </ul>
+            </div>
+
+            <div class="space-y-1.5 text-xs pt-0.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--success, #059669);">Aksi Wajib Sales</div>
+              <ul class="space-y-1.5 text-[11px] text-[var(--foreground,#0f172a)] leading-snug">
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span><strong>Wajib Discovery Call sebelum Quotation</strong> &mdash; hentikan kirim harga tanpa meeting valid.</span></li>
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span>Pisahkan peran screening (SDR) vs closing (AE) dengan <strong>SLA respon &lt;15–30 menit</strong>.</span></li>
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span><strong>Guided Trial 14 hari</strong> Aseta + <strong>Win-Loss Audit &amp; Re-activation</strong> 66 quote WMS &amp; 46 quote Aseta.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Actionable Takeaway Strip: Sinergi 3 Sisi -->
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground,#475569)]">Target Perbaikan &amp; Dampak Potensial (Sinergi 3 Sisi)</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold">1. Marketing (Filter ICP)</span>
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full" style="background: rgba(37,99,235,0.12); color: var(--primary, #2563eb);">3,8% &rarr; &ge;10–15%</span>
+              </div>
+              <p class="text-[11px] text-[var(--muted-foreground,#475569)] leading-snug">Lebih sedikit sampah lead, kualitas meeting naik 2–3x lipat sehingga tim Sales fokus ke prospek B2B siap beli.</p>
+            </div>
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold">2. Sales (Quote &rarr; Closing)</span>
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">WMS 2,9% &rarr; &ge;10%</span>
+              </div>
+              <p class="text-[11px] text-[var(--muted-foreground,#475569)] leading-snug">Dengan volume 68 quote WMS yang sama, close rate 10% saja berarti <strong>~7 deal (&gt;Rp 2 M)</strong> tanpa tambahan biaya iklan.</p>
+            </div>
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold">3. Produk &amp; CS (Retensi Aseta)</span>
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full" style="background: rgba(220,38,38,0.12); color: var(--error, #dc2626);">Churn -11 &rarr; Stop Bocor</span>
+              </div>
+              <p class="text-[11px] text-[var(--muted-foreground,#475569)] leading-snug">Tutup kebocoran <em>leaky bucket</em> Aseta terlebih dahulu agar hasil perbaikan Marketing &amp; Sales tidak kembali hilang.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PRODUCT-CHANNEL FIT -->
+    <section class="slide" data-title="6. Product-Channel Fit">
       <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
         <div class="space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Fondasi Strategi</div>
@@ -564,8 +873,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 5: EXECUTIVE COMPARISON -->
-    <section class="slide" data-title="5. Ringkasan 3 Skenario">
+    <!-- SLIDE 7: EXECUTIVE COMPARISON -->
+    <section class="slide" data-title="7. Ringkasan 3 Skenario">
       <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
         <div class="space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Executive Summary</div>
@@ -636,7 +945,7 @@
               </div>
             </div>
             <div class="text-xs px-3 py-2 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] text-[var(--muted-foreground,#475569)]">
-              <strong style="color: var(--chart-1, #2563eb);">Catatan:</strong> Bisa dicapai bertahap lewat skema reinvestasi (Slide 11).
+              <strong style="color: var(--chart-1, #2563eb);">Catatan:</strong> Bisa dicapai bertahap lewat skema reinvestasi (Slide 13).
             </div>
           </div>
         </div>
@@ -665,8 +974,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 6: SKENARIO A DETAIL -->
-    <section class="slide" data-title="6. Skenario A (180 Jt → 10 M)">
+    <!-- SLIDE 8: SKENARIO A DETAIL -->
+    <section class="slide" data-title="8. Skenario A (180 Jt → 10 M)">
       <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
         <div class="space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider text-[var(--warning,#d97706)]">Skenario A &bull; ABM &amp; Enterprise-First</div>
@@ -759,8 +1068,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: SKENARIO B ALOKASI & KALENDER -->
-    <section class="slide" data-title="7. Skenario B (Alokasi & Q1-Q4)">
+    <!-- SLIDE 9: SKENARIO B ALOKASI & KALENDER -->
+    <section class="slide" data-title="9. Skenario B (Alokasi & Q1-Q4)">
       <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
         <div class="space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--success, #059669);">Skenario B &bull; Lean Inbound &amp; Event Engine</div>
@@ -834,8 +1143,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 8: SKENARIO B PROYEKSI FUNNEL & CLOSING -->
-    <section class="slide" data-title="8. Skenario B (Proyeksi & ROAS)">
+    <!-- SLIDE 10: SKENARIO B PROYEKSI FUNNEL & CLOSING -->
+    <section class="slide" data-title="10. Skenario B (Proyeksi & ROAS)">
       <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
         <div class="space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--success, #059669);">Skenario B &bull; Proyeksi Output 1 Tahun</div>
@@ -943,8 +1252,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 9: SKENARIO C (BUDGET IDEAL 900 JT) -->
-    <section class="slide" data-title="9. Skenario C (Ideal 900 Jt → 10 M)">
+    <!-- SLIDE 11: SKENARIO C (BUDGET IDEAL 900 JT) -->
+    <section class="slide" data-title="11. Skenario C (Ideal 900 Jt → 10 M)">
       <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
         <div class="space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--chart-1, #2563eb);">Skenario C &bull; Full-Scale Growth Engine</div>
@@ -1029,8 +1338,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 10: BENCHMARK ROAS -->
-    <section class="slide" data-title="10. Benchmark ROAS">
+    <!-- SLIDE 12: BENCHMARK ROAS -->
+    <section class="slide" data-title="12. Benchmark ROAS">
       <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
         <div class="space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Evaluasi Kinerja Iklan</div>
@@ -1104,7 +1413,7 @@
     </section>
 
     <!-- SLIDE 11: INTERACTIVE SIMULATOR (JEMBATAN B -> C) -->
-    <section id="slideSimulator" class="slide" data-title="11. Simulator Reinvestasi">
+    <section id="slideSimulator" class="slide" data-title="13. Simulator Reinvestasi">
       <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
         <div class="space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Rekomendasi Terbaik &bull; Cara Sederhana Membesarkan Budget</div>
@@ -1193,8 +1502,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 12: ACTION PLAN 30 HARI -->
-    <section class="slide" data-title="12. Action Plan 30 Hari">
+    <!-- SLIDE 14: ACTION PLAN 30 HARI -->
+    <section class="slide" data-title="14. Action Plan 30 Hari">
       <div class="print-card rounded-2xl border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-6 sm:p-8 space-y-6">
         <div class="space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Next Steps</div>
@@ -1374,7 +1683,7 @@
         }
       });
 
-      // Interactive Reinvestment Simulator (Slide 9)
+      // Interactive Reinvestment Simulator (Slide 13)
       const simInitBudget = document.getElementById('simInitBudget');
       const simReinvest = document.getElementById('simReinvest');
       const simRoas = document.getElementById('simRoas');
