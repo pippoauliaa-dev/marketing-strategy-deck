@@ -14,12 +14,66 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (min-width: 1024px) {
+      #deckStage {
+        flex: 1 1 auto;
+        max-width: none !important;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 16px !important;
+        overflow: hidden;
+      }
+      .slide.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .slide > .print-card {
+        width: 1200px;
+        height: 675px;
+        padding: 28px 36px !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        overflow-y: auto;
+        transform-origin: center center;
+        flex-shrink: 0;
+        box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+      }
+      .slide > .print-card > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0 !important;
+      }
+      .slide > .print-card > .relative.z-10 {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .slide > .print-card > .relative.z-10 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0 !important;
+      }
+    }
     @media print {
+      @page { size: landscape; margin: 8mm; }
       .no-print { display: none !important; }
       body { background: #ffffff !important; color: #111827 !important; }
-      .slide { display: block !important; page-break-after: always; break-after: page; margin-bottom: 24px; }
+      #deckStage { max-width: none !important; padding: 0 !important; display: block !important; overflow: visible !important; }
+      .slide { display: block !important; width: auto !important; height: auto !important; page-break-after: always; break-after: page; margin-bottom: 16px; }
       .slide:last-child { page-break-after: auto; break-after: auto; }
-      .print-card { border: 1px solid #d1d5db !important; box-shadow: none !important; }
+      .slide > .print-card {
+        transform: none !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 165mm !important;
+        overflow: visible !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+      }
     }
   </style>
 </head>
@@ -55,7 +109,7 @@
   </header>
 
   <!-- Main Slide Viewport -->
-  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main id="deckStage" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
     <!-- SLIDE 1: COVER -->
     <section class="slide active" data-title="1. Cover">
@@ -132,25 +186,25 @@
 
         <!-- 4 KPI Summary Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
             <div class="text-xs font-medium text-[var(--muted-foreground,#475569)]">Total Revenue Aktual 2026</div>
             <div class="text-xl font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">Rp 4,77 M</div>
             <div class="text-[11px] font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 4.770.741.619</div>
             <div class="pt-1 text-xs font-semibold" style="color: var(--warning, #d97706);">58,4% dari target Rp 8,17 M</div>
           </div>
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
             <div class="text-xs font-medium text-[var(--muted-foreground,#475569)]">Penyerapan Budget 2026</div>
             <div class="text-xl font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">~Rp 170 jt</div>
             <div class="text-[11px] text-[var(--muted-foreground,#475569)]">Aseta Rp 88,2 jt &bull; WMS Rp 54,7 jt</div>
             <div class="pt-1 text-xs font-medium text-[var(--muted-foreground,#475569)]">Lainnya &amp; operasional ~Rp 27,1 jt</div>
           </div>
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
             <div class="text-xs font-medium text-[var(--muted-foreground,#475569)]">ROAS Gabungan SaaS</div>
             <div class="text-xl font-bold font-mono tabular-nums" style="color: var(--primary, #2563eb);">5x</div>
             <div class="text-[11px] text-[var(--muted-foreground,#475569)]">Aseta &amp; WMS (budget Rp 142,9 jt)</div>
             <div class="pt-1 text-xs font-semibold" style="color: var(--muted-foreground,#475569);">WMS <span style="color: var(--success, #059669);">12x</span> vs Aseta <span style="color: var(--error, #dc2626);">1,7x</span></div>
           </div>
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
             <div class="text-xs font-medium text-[var(--muted-foreground,#475569)]">Struktur Revenue</div>
             <div class="text-xl font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">82,5% <span class="text-xs font-sans font-medium text-[var(--muted-foreground,#475569)]">Non-SaaS</span></div>
             <div class="text-[11px] text-[var(--muted-foreground,#475569)]">Custom 62,0% + Hardware 20,4%</div>
@@ -163,20 +217,20 @@
           <table class="w-full text-left border-collapse min-w-[700px]">
             <thead>
               <tr class="bg-[var(--background,#f8fafc)] border-b border-[var(--border,#e2e8f0)] text-xs uppercase tracking-wider text-[var(--muted-foreground,#475569)]">
-                <th class="py-3 px-4 font-semibold">Produk</th>
-                <th class="py-3 px-4 font-semibold text-right">Revenue Aktual</th>
-                <th class="py-3 px-4 font-semibold text-right">Target 2026</th>
-                <th class="py-3 px-4 font-semibold w-52">Ketercapaian</th>
-                <th class="py-3 px-4 font-semibold text-right">Kontribusi</th>
-                <th class="py-3 px-4 font-semibold">Status</th>
+                <th class="py-2.5 px-4 font-semibold">Produk</th>
+                <th class="py-2.5 px-4 font-semibold text-right">Revenue Aktual</th>
+                <th class="py-2.5 px-4 font-semibold text-right">Target 2026</th>
+                <th class="py-2.5 px-4 font-semibold w-52">Ketercapaian</th>
+                <th class="py-2.5 px-4 font-semibold text-right">Kontribusi</th>
+                <th class="py-2.5 px-4 font-semibold">Status</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--card-border,#e2e8f0)] text-sm">
               <tr>
-                <td class="py-3.5 px-4 font-semibold">Hardware &amp; Consumables</td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums">Rp 975.400.500</td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 600.000.000</td>
-                <td class="py-3.5 px-4">
+                <td class="py-2.5 px-4 font-semibold">Hardware &amp; Consumables</td>
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums">Rp 975.400.500</td>
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 600.000.000</td>
+                <td class="py-2.5 px-4">
                   <div class="flex items-center justify-between text-xs mb-1">
                     <span class="font-mono font-bold tabular-nums" style="color: var(--success, #059669);">162,6%</span>
                     <span class="text-[11px] font-semibold" style="color: var(--success, #059669);">+62,6%</span>
@@ -185,16 +239,16 @@
                     <div class="h-full rounded-full" style="width: 100%; background: var(--success, #059669);"></div>
                   </div>
                 </td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums">20,4%</td>
-                <td class="py-3.5 px-4">
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums">20,4%</td>
+                <td class="py-2.5 px-4">
                   <span class="inline-flex text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap" style="background: rgba(5,150,105,0.12); color: var(--success, #059669);">SEHAT &bull; OVERACHIEVE</span>
                 </td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-semibold">Customized</td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums">Rp 2.960.234.944</td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 3.360.210.000</td>
-                <td class="py-3.5 px-4">
+                <td class="py-2.5 px-4 font-semibold">Customized</td>
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums">Rp 2.960.234.944</td>
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 3.360.210.000</td>
+                <td class="py-2.5 px-4">
                   <div class="flex items-center justify-between text-xs mb-1">
                     <span class="font-mono font-bold tabular-nums" style="color: var(--primary, #2563eb);">88,1%</span>
                     <span class="text-[11px] text-[var(--muted-foreground,#475569)]">Kurang Rp 400 jt</span>
@@ -203,16 +257,16 @@
                     <div class="h-full rounded-full" style="width: 88.1%; background: var(--primary, #2563eb);"></div>
                   </div>
                 </td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums">62,0%</td>
-                <td class="py-3.5 px-4">
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums">62,0%</td>
+                <td class="py-2.5 px-4">
                   <span class="inline-flex text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap" style="background: rgba(37,99,235,0.12); color: var(--primary, #2563eb);">SEHAT &bull; TULANG PUNGGUNG</span>
                 </td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-semibold">WMS</td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums">Rp 676.600.000</td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 2.837.950.000</td>
-                <td class="py-3.5 px-4">
+                <td class="py-2.5 px-4 font-semibold">WMS</td>
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums">Rp 676.600.000</td>
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 2.837.950.000</td>
+                <td class="py-2.5 px-4">
                   <div class="flex items-center justify-between text-xs mb-1">
                     <span class="font-mono font-bold tabular-nums" style="color: var(--warning, #d97706);">23,8%</span>
                     <span class="text-[11px] text-[var(--muted-foreground,#475569)]">Kurang Rp 2,16 M</span>
@@ -221,16 +275,16 @@
                     <div class="h-full rounded-full" style="width: 23.8%; background: var(--warning, #d97706);"></div>
                   </div>
                 </td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums">14,2%</td>
-                <td class="py-3.5 px-4">
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums">14,2%</td>
+                <td class="py-2.5 px-4">
                   <span class="inline-flex text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">WASPADA &bull; UNDER-SCALE</span>
                 </td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-semibold">Aseta</td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums">Rp 158.506.175</td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 1.376.020.000</td>
-                <td class="py-3.5 px-4">
+                <td class="py-2.5 px-4 font-semibold">Aseta</td>
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums">Rp 158.506.175</td>
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 1.376.020.000</td>
+                <td class="py-2.5 px-4">
                   <div class="flex items-center justify-between text-xs mb-1">
                     <span class="font-mono font-bold tabular-nums" style="color: var(--error, #dc2626);">11,5%</span>
                     <span class="text-[11px] text-[var(--muted-foreground,#475569)]">Kurang Rp 1,22 M</span>
@@ -239,16 +293,16 @@
                     <div class="h-full rounded-full" style="width: 11.5%; background: var(--error, #dc2626);"></div>
                   </div>
                 </td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums">3,3%</td>
-                <td class="py-3.5 px-4">
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums">3,3%</td>
+                <td class="py-2.5 px-4">
                   <span class="inline-flex text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap" style="background: rgba(220,38,38,0.12); color: var(--error, #dc2626);">TIDAK SEHAT &bull; KRITIS</span>
                 </td>
               </tr>
               <tr class="bg-[var(--background,#f8fafc)] font-bold">
-                <td class="py-3.5 px-4">TOTAL</td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums">Rp 4.770.741.619</td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums">Rp 8.174.180.000</td>
-                <td class="py-3.5 px-4">
+                <td class="py-2.5 px-4">TOTAL</td>
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums">Rp 4.770.741.619</td>
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums">Rp 8.174.180.000</td>
+                <td class="py-2.5 px-4">
                   <div class="flex items-center justify-between text-xs mb-1">
                     <span class="font-mono font-bold tabular-nums">58,4%</span>
                     <span class="text-[11px] font-medium text-[var(--muted-foreground,#475569)]">Gap Rp 3,40 M</span>
@@ -257,8 +311,8 @@
                     <div class="h-full rounded-full" style="width: 58.4%; background: var(--foreground, #0f172a);"></div>
                   </div>
                 </td>
-                <td class="py-3.5 px-4 text-right font-mono tabular-nums">100%</td>
-                <td class="py-3.5 px-4">
+                <td class="py-2.5 px-4 text-right font-mono tabular-nums">100%</td>
+                <td class="py-2.5 px-4">
                   <span class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Belum Tercapai</span>
                 </td>
               </tr>
@@ -267,7 +321,7 @@
         </div>
 
         <!-- Executive Callout -->
-        <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 flex items-start gap-3">
+        <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 flex items-start gap-3">
           <div class="w-2 self-stretch rounded-full shrink-0" style="background: var(--primary, #2563eb);"></div>
           <p class="text-sm text-[var(--foreground,#0f172a)] leading-relaxed">
             <strong>Insight Utama:</strong> Ketercapaian total <strong>58,4%</strong> ditopang hampir sepenuhnya oleh <strong>Hardware &amp; Consumables (162,6%)</strong> dan <strong>Customized (88,1%)</strong> yang menyumbang <strong>82,5% total omzet</strong>. Sebaliknya, kedua produk SaaS yang diharapkan menjadi motor <em>recurring revenue</em> masih tertinggal jauh dari target (<strong>WMS 23,8%</strong>, <strong>Aseta 11,5%</strong>).
@@ -286,54 +340,54 @@
         </div>
 
         <!-- Head-to-Head SaaS Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <!-- Aseta Card -->
-          <div class="rounded-xl border-2 p-5 space-y-4 bg-[var(--background,#f8fafc)]" style="border-color: var(--error, #dc2626);">
+          <div class="rounded-xl border-2 p-4 space-y-2.5 bg-[var(--background,#f8fafc)]" style="border-color: var(--error, #dc2626);">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h3 class="text-lg font-bold text-[var(--foreground,#0f172a)]">Aseta</h3>
+                <h3 class="text-base font-bold text-[var(--foreground,#0f172a)]">Aseta</h3>
                 <p class="text-xs text-[var(--muted-foreground,#475569)]">SaaS Manajemen Aset</p>
               </div>
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0" style="background: rgba(220,38,38,0.12); color: var(--error, #dc2626);">TIDAK SEHAT / KRITIS</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 text-xs">
-              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-3">
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-2.5">
                 <div class="text-[var(--muted-foreground,#475569)]">Budget Marketing</div>
                 <div class="text-sm font-bold font-mono tabular-nums mt-0.5">Rp 88.229.025</div>
                 <div class="text-[11px] text-[var(--muted-foreground,#475569)] mt-0.5">Porsi terbesar (~52% dari 170 jt)</div>
               </div>
-              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-3">
+              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-2.5">
                 <div class="text-[var(--muted-foreground,#475569)]">Revenue Aktual</div>
                 <div class="text-sm font-bold font-mono tabular-nums mt-0.5">Rp 158.506.175</div>
                 <div class="text-[11px] font-semibold mt-0.5" style="color: var(--error, #dc2626);">11,5% dari target Rp 1,38 M</div>
               </div>
             </div>
 
-            <div class="flex items-center justify-between p-3 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)]">
+            <div class="flex items-center justify-between p-2.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)]">
               <div class="text-xs">
                 <div class="font-semibold text-[var(--foreground,#0f172a)]">ROAS Aktual</div>
                 <div class="text-[11px] text-[var(--muted-foreground,#475569)]">Jauh di bawah benchmark SaaS 4x–6x</div>
               </div>
-              <div class="text-2xl font-bold font-mono tabular-nums" style="color: var(--error, #dc2626);">1,7x</div>
+              <div class="text-xl font-bold font-mono tabular-nums" style="color: var(--error, #dc2626);">1,7x</div>
             </div>
 
-            <div class="space-y-2">
+            <div class="space-y-1.5">
               <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Pergerakan User (Efek <em>Leaky Bucket</em>)</div>
               <div class="grid grid-cols-4 gap-2 text-center text-xs">
-                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-2">
+                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5">
                   <div class="text-[10px] text-[var(--muted-foreground,#475569)]">Existing</div>
                   <div class="text-base font-bold font-mono">2</div>
                 </div>
-                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-2">
+                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5">
                   <div class="text-[10px] text-[var(--muted-foreground,#475569)]">New</div>
                   <div class="text-base font-bold font-mono" style="color: var(--success, #059669);">+6</div>
                 </div>
-                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-2">
+                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5">
                   <div class="text-[10px] text-[var(--muted-foreground,#475569)]">Churn</div>
                   <div class="text-base font-bold font-mono" style="color: var(--error, #dc2626);">-11</div>
                 </div>
-                <div class="rounded-lg py-2 border" style="background: rgba(220,38,38,0.1); border-color: var(--error, #dc2626);">
+                <div class="rounded-lg py-1.5 border" style="background: rgba(220,38,38,0.1); border-color: var(--error, #dc2626);">
                   <div class="text-[10px] font-semibold" style="color: var(--error, #dc2626);">Net</div>
                   <div class="text-base font-bold font-mono" style="color: var(--error, #dc2626);">-5</div>
                 </div>
@@ -343,52 +397,52 @@
           </div>
 
           <!-- WMS Card -->
-          <div class="rounded-xl border-2 p-5 space-y-4 bg-[var(--background,#f8fafc)]" style="border-color: var(--warning, #d97706);">
+          <div class="rounded-xl border-2 p-4 space-y-2.5 bg-[var(--background,#f8fafc)]" style="border-color: var(--warning, #d97706);">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h3 class="text-lg font-bold text-[var(--foreground,#0f172a)]">WMS</h3>
+                <h3 class="text-base font-bold text-[var(--foreground,#0f172a)]">WMS</h3>
                 <p class="text-xs text-[var(--muted-foreground,#475569)]">Warehouse Management System</p>
               </div>
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">IKLAN SEHAT, VOLUME KURANG</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 text-xs">
-              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-3">
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-2.5">
                 <div class="text-[var(--muted-foreground,#475569)]">Budget Marketing</div>
                 <div class="text-sm font-bold font-mono tabular-nums mt-0.5">Rp 54.663.589</div>
                 <div class="text-[11px] text-[var(--muted-foreground,#475569)] mt-0.5">38% lebih kecil dari Aseta</div>
               </div>
-              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-3">
+              <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-2.5">
                 <div class="text-[var(--muted-foreground,#475569)]">Revenue Aktual</div>
                 <div class="text-sm font-bold font-mono tabular-nums mt-0.5">Rp 676.600.000</div>
                 <div class="text-[11px] font-semibold mt-0.5" style="color: var(--warning, #d97706);">23,8% dari target Rp 2,84 M</div>
               </div>
             </div>
 
-            <div class="flex items-center justify-between p-3 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)]">
+            <div class="flex items-center justify-between p-2.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)]">
               <div class="text-xs">
                 <div class="font-semibold text-[var(--foreground,#0f172a)]">ROAS Aktual</div>
                 <div class="text-[11px] text-[var(--muted-foreground,#475569)]">2x lipat di atas batas atas benchmark 4x–6x</div>
               </div>
-              <div class="text-2xl font-bold font-mono tabular-nums" style="color: var(--success, #059669);">12x</div>
+              <div class="text-xl font-bold font-mono tabular-nums" style="color: var(--success, #059669);">12x</div>
             </div>
 
-            <div class="space-y-2">
+            <div class="space-y-1.5">
               <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Pergerakan User (Retensi Kuat)</div>
               <div class="grid grid-cols-4 gap-2 text-center text-xs">
-                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-2">
+                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5">
                   <div class="text-[10px] text-[var(--muted-foreground,#475569)]">Existing</div>
                   <div class="text-base font-bold font-mono">3</div>
                 </div>
-                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-2">
+                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5">
                   <div class="text-[10px] text-[var(--muted-foreground,#475569)]">New</div>
                   <div class="text-base font-bold font-mono" style="color: var(--success, #059669);">+2</div>
                 </div>
-                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-2">
+                <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] py-1.5">
                   <div class="text-[10px] text-[var(--muted-foreground,#475569)]">Churn</div>
                   <div class="text-base font-bold font-mono text-[var(--foreground,#0f172a)]">-1</div>
                 </div>
-                <div class="rounded-lg py-2 border" style="background: rgba(5,150,105,0.1); border-color: var(--success, #059669);">
+                <div class="rounded-lg py-1.5 border" style="background: rgba(5,150,105,0.1); border-color: var(--success, #059669);">
                   <div class="text-[10px] font-semibold" style="color: var(--success, #059669);">Net</div>
                   <div class="text-base font-bold font-mono" style="color: var(--success, #059669);">+1</div>
                 </div>
@@ -399,47 +453,47 @@
         </div>
 
         <!-- Blended ROAS Banner -->
-        <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="space-y-1">
+        <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
             <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary,#2563eb)]">Blended ROAS Aseta &amp; WMS: 5x</div>
-            <p class="text-xs sm:text-sm text-[var(--foreground,#0f172a)] leading-relaxed">
+            <p class="text-xs text-[var(--foreground,#0f172a)] leading-relaxed">
               Total budget SaaS <strong>Rp 142.892.614</strong> menghasilkan revenue <strong>Rp 835.106.175</strong>. Di permukaan angka <strong>5x</strong> terlihat aman, padahal secara jujur <strong>performa WMS (12x) sedang menambal kebocoran iklan Aseta (1,7x)</strong>.
             </p>
           </div>
-          <div class="text-3xl font-bold font-mono tabular-nums shrink-0 self-start sm:self-center" style="color: var(--primary, #2563eb);">5x</div>
+          <div class="text-2xl font-bold font-mono tabular-nums shrink-0 self-start sm:self-center" style="color: var(--primary, #2563eb);">5x</div>
         </div>
 
-        <!-- Verdict Jujur 4 Produk (2x2 Grid) -->
-        <div class="space-y-2.5">
+        <!-- Verdict Jujur 4 Produk (4-col row on desktop) -->
+        <div class="space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground,#475569)]">Verdict Jujur &amp; Rekomendasi per Produk</div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm">Hardware &amp; Consumables</span>
-                <span class="font-bold px-2 py-0.5 rounded-full text-[10px]" style="background: rgba(5,150,105,0.12); color: var(--success, #059669);">SEHAT (OVERPERFORMER)</span>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
+              <div class="space-y-1">
+                <div class="font-bold text-xs">Hardware &amp; Consumables</div>
+                <span class="inline-flex font-bold px-2 py-0.5 rounded-full text-[10px]" style="background: rgba(5,150,105,0.12); color: var(--success, #059669);">SEHAT &bull; OVERPERFORMER</span>
               </div>
-              <p class="text-[var(--muted-foreground,#475569)] leading-relaxed">162,6% target (+Rp 375,4 jt). Demand pasar nyata dan cepat menjadi cashflow; jadikan <em>Trojan Horse</em> untuk upsell ke WMS/Custom.</p>
+              <p class="text-[11px] text-[var(--muted-foreground,#475569)] leading-snug">162,6% target (+Rp 375,4 jt). Demand pasar nyata &amp; cepat jadi cashflow; jadikan <em>Trojan Horse</em> upsell ke WMS/Custom.</p>
             </div>
-            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm">Customized</span>
-                <span class="font-bold px-2 py-0.5 rounded-full text-[10px]" style="background: rgba(37,99,235,0.12); color: var(--primary, #2563eb);">SEHAT, TAPI BERISIKO</span>
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
+              <div class="space-y-1">
+                <div class="font-bold text-xs">Customized</div>
+                <span class="inline-flex font-bold px-2 py-0.5 rounded-full text-[10px]" style="background: rgba(37,99,235,0.12); color: var(--primary, #2563eb);">SEHAT, TAPI BERISIKO</span>
               </div>
-              <p class="text-[var(--muted-foreground,#475569)] leading-relaxed">88,1% target &amp; 62,0% total revenue. Omzet kuat, namun perusahaan rentan karena <strong>82,5%</strong> pendapatan masih bergantung pada bisnis non-recurring (Custom + Hardware).</p>
+              <p class="text-[11px] text-[var(--muted-foreground,#475569)] leading-snug">88,1% target &amp; 62,0% total revenue. Rentan karena <strong>82,5%</strong> pendapatan bergantung pada bisnis non-recurring.</p>
             </div>
-            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm">WMS</span>
-                <span class="font-bold px-2 py-0.5 rounded-full text-[10px]" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">FUNNEL SEHAT, UNDER-FUNDED</span>
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
+              <div class="space-y-1">
+                <div class="font-bold text-xs">WMS</div>
+                <span class="inline-flex font-bold px-2 py-0.5 rounded-full text-[10px]" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">SEHAT, UNDER-FUNDED</span>
               </div>
-              <p class="text-[var(--muted-foreground,#475569)] leading-relaxed">ROAS 12x &amp; churn hanya 1, tetapi realisasi baru 23,8%. Produk &amp; iklan sudah terbukti bekerja — pindahkan sebagian budget Aseta untuk scale WMS.</p>
+              <p class="text-[11px] text-[var(--muted-foreground,#475569)] leading-snug">ROAS 12x &amp; churn hanya 1, realisasi baru 23,8%. Pindahkan sebagian budget Aseta untuk scale WMS.</p>
             </div>
-            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm">Aseta</span>
-                <span class="font-bold px-2 py-0.5 rounded-full text-[10px]" style="background: rgba(220,38,38,0.12); color: var(--error, #dc2626);">TIDAK SEHAT (STOP SCALE)</span>
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
+              <div class="space-y-1">
+                <div class="font-bold text-xs">Aseta</div>
+                <span class="inline-flex font-bold px-2 py-0.5 rounded-full text-[10px]" style="background: rgba(220,38,38,0.12); color: var(--error, #dc2626);">TIDAK SEHAT &bull; STOP SCALE</span>
               </div>
-              <p class="text-[var(--muted-foreground,#475569)] leading-relaxed">Target 11,5%, ROAS 1,7x, churn 11 vs 6 user baru (net -5). <strong>Stop tambah budget iklan</strong> sebelum akar churn (onboarding, PMF, retensi &amp; kualitas leads) diperbaiki total.</p>
+              <p class="text-[11px] text-[var(--muted-foreground,#475569)] leading-snug">Target 11,5%, ROAS 1,7x, churn 11 vs 6 (net -5). <strong>Stop tambah iklan</strong> sebelum akar churn diperbaiki total.</p>
             </div>
           </div>
         </div>
@@ -791,17 +845,17 @@
 
         <!-- Visual Funnel -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 text-center space-y-1">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 text-center space-y-1">
             <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground,#475569)] font-semibold">1. Traffic &amp; Registran</div>
             <div class="text-2xl font-bold font-mono tabular-nums" style="color: var(--chart-1, #2563eb);">6.000 – 10.000</div>
             <div class="text-xs text-[var(--muted-foreground,#475569)]">Klik Google Ads + 400–800 pendaftar event Meta</div>
           </div>
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 text-center space-y-1">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 text-center space-y-1">
             <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground,#475569)] font-semibold">2. Pipeline Berkualitas (SQL)</div>
             <div class="text-2xl font-bold font-mono tabular-nums" style="color: var(--chart-2, #0891b2);">150 – 245 SQL</div>
             <div class="text-xs text-[var(--muted-foreground,#475569)]">~12–20 SQL/bulan dari Ads, Webinar &amp; Workshop</div>
           </div>
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 text-center space-y-1">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 text-center space-y-1">
             <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground,#475569)] font-semibold">3. Target Closing (Titik Tengah)</div>
             <div class="text-2xl font-bold font-mono tabular-nums" style="color: var(--success, #059669);">37 Closing</div>
             <div class="text-xs text-[var(--muted-foreground,#475569)]">~3 closing/bulan = <strong>Rp 1,35 Miliar (ROAS 7,5x)</strong></div>
@@ -813,56 +867,56 @@
           <table class="w-full text-left border-collapse min-w-[560px]">
             <thead>
               <tr class="bg-[var(--background,#f8fafc)] border-b border-[var(--border,#e2e8f0)] text-xs uppercase tracking-wider text-[var(--muted-foreground,#475569)]">
-                <th class="py-2.5 px-4 font-semibold">Produk</th>
-                <th class="py-2.5 px-4 font-semibold">Nilai / Closing</th>
-                <th class="py-2.5 px-4 font-semibold">Target Closing</th>
-                <th class="py-2.5 px-4 font-semibold text-right">Proyeksi Revenue</th>
-                <th class="py-2.5 px-4 font-semibold w-36">Kontribusi</th>
+                <th class="py-2 px-4 font-semibold">Produk</th>
+                <th class="py-2 px-4 font-semibold">Nilai / Closing</th>
+                <th class="py-2 px-4 font-semibold">Target Closing</th>
+                <th class="py-2 px-4 font-semibold text-right">Proyeksi Revenue</th>
+                <th class="py-2 px-4 font-semibold w-36">Kontribusi</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--card-border,#e2e8f0)] text-sm">
               <tr>
-                <td class="py-2.5 px-4 font-medium">WMS RFID</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 80 jt</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums">6 closing</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums font-semibold text-right">Rp 480 jt</td>
-                <td class="py-2.5 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:35.6%; background: var(--chart-4, #ea580c);"></div></div></td>
+                <td class="py-2 px-4 font-medium">WMS RFID</td>
+                <td class="py-2 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 80 jt</td>
+                <td class="py-2 px-4 font-mono tabular-nums">6 closing</td>
+                <td class="py-2 px-4 font-mono tabular-nums font-semibold text-right">Rp 480 jt</td>
+                <td class="py-2 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:35.6%; background: var(--chart-4, #ea580c);"></div></div></td>
               </tr>
               <tr>
-                <td class="py-2.5 px-4 font-medium">Proyek Custom RFID</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 150 jt</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums">2 closing</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums font-semibold text-right">Rp 300 jt</td>
-                <td class="py-2.5 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:22.2%; background: var(--chart-5, #db2777);"></div></div></td>
+                <td class="py-2 px-4 font-medium">Proyek Custom RFID</td>
+                <td class="py-2 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 150 jt</td>
+                <td class="py-2 px-4 font-mono tabular-nums">2 closing</td>
+                <td class="py-2 px-4 font-mono tabular-nums font-semibold text-right">Rp 300 jt</td>
+                <td class="py-2 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:22.2%; background: var(--chart-5, #db2777);"></div></div></td>
               </tr>
               <tr>
-                <td class="py-2.5 px-4 font-medium">Hardware &amp; Consumables</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 20 jt</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums">12 closing</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums font-semibold text-right">Rp 240 jt</td>
-                <td class="py-2.5 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:17.8%; background: var(--chart-2, #0891b2);"></div></div></td>
+                <td class="py-2 px-4 font-medium">Hardware &amp; Consumables</td>
+                <td class="py-2 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 20 jt</td>
+                <td class="py-2 px-4 font-mono tabular-nums">12 closing</td>
+                <td class="py-2 px-4 font-mono tabular-nums font-semibold text-right">Rp 240 jt</td>
+                <td class="py-2 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:17.8%; background: var(--chart-2, #0891b2);"></div></div></td>
               </tr>
               <tr>
-                <td class="py-2.5 px-4 font-medium">Aseta (SaaS Aset)</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 15 jt</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums">12 closing</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums font-semibold text-right">Rp 180 jt</td>
-                <td class="py-2.5 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:13.3%; background: var(--chart-1, #2563eb);"></div></div></td>
+                <td class="py-2 px-4 font-medium">Aseta (SaaS Aset)</td>
+                <td class="py-2 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 15 jt</td>
+                <td class="py-2 px-4 font-mono tabular-nums">12 closing</td>
+                <td class="py-2 px-4 font-mono tabular-nums font-semibold text-right">Rp 180 jt</td>
+                <td class="py-2 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:13.3%; background: var(--chart-1, #2563eb);"></div></div></td>
               </tr>
               <tr>
-                <td class="py-2.5 px-4 font-medium">Race Timing System</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 30 jt</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums">5 closing</td>
-                <td class="py-2.5 px-4 font-mono tabular-nums font-semibold text-right">Rp 150 jt</td>
-                <td class="py-2.5 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:11.1%; background: var(--chart-3, #7c3aed);"></div></div></td>
+                <td class="py-2 px-4 font-medium">Race Timing System</td>
+                <td class="py-2 px-4 font-mono tabular-nums text-[var(--muted-foreground,#475569)]">Rp 30 jt</td>
+                <td class="py-2 px-4 font-mono tabular-nums">5 closing</td>
+                <td class="py-2 px-4 font-mono tabular-nums font-semibold text-right">Rp 150 jt</td>
+                <td class="py-2 px-4"><div class="w-full h-2 rounded-full bg-[var(--border,#e2e8f0)]"><div class="h-full rounded-full" style="width:11.1%; background: var(--chart-3, #7c3aed);"></div></div></td>
               </tr>
             </tbody>
             <tfoot>
               <tr class="bg-[var(--background,#f8fafc)] border-t border-[var(--border,#e2e8f0)] font-bold text-sm">
-                <td class="py-3 px-4" colspan="2">Total Titik Tengah (Moderat)</td>
-                <td class="py-3 px-4 font-mono tabular-nums">37 closing</td>
-                <td class="py-3 px-4 font-mono tabular-nums text-right">Rp 1,35 Miliar</td>
-                <td class="py-3 px-4 font-mono text-xs" style="color: var(--success, #059669);">ROAS 7,5x</td>
+                <td class="py-2.5 px-4" colspan="2">Total Titik Tengah (Moderat)</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums">37 closing</td>
+                <td class="py-2.5 px-4 font-mono tabular-nums text-right">Rp 1,35 Miliar</td>
+                <td class="py-2.5 px-4 font-mono text-xs" style="color: var(--success, #059669);">ROAS 7,5x</td>
               </tr>
             </tfoot>
           </table>
@@ -870,17 +924,17 @@
 
         <!-- 3 Range Comparison Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3">
             <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Konservatif (Baseline Aman)</div>
             <div class="text-xl font-bold font-mono tabular-nums mt-1">Rp 565 Jt</div>
             <div class="text-xs font-mono text-[var(--warning,#d97706)] mt-0.5">ROAS ~3,1x &bull; 16 closing</div>
           </div>
-          <div class="rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)] p-4">
+          <div class="rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)] p-3">
             <div class="text-xs font-semibold text-[var(--primary,#2563eb)]">Moderat (Target Utama)</div>
             <div class="text-xl font-bold font-mono tabular-nums mt-1">Rp 1,35 M</div>
             <div class="text-xs font-mono mt-0.5" style="color: var(--success, #059669);">ROAS ~7,5x &bull; 37 closing</div>
           </div>
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3">
             <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Optimistis (+ Repeat Order)</div>
             <div class="text-xl font-bold font-mono tabular-nums mt-1">Rp 1,8 – 2,2 M</div>
             <div class="text-xs font-mono mt-0.5" style="color: var(--chart-1, #2563eb);">ROAS ~10x – 12x</div>
@@ -1060,24 +1114,24 @@
 
         <!-- Simple 3-Step Visual Flow -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3.5 space-y-1">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-2.5 space-y-1">
             <div class="text-xs font-bold" style="color: var(--chart-1, #2563eb);">1. Mulai Aman (Q1)</div>
             <p class="text-xs text-[var(--muted-foreground,#475569)]">Pakai modal awal Rp 45 jt/kuartal (dari Rp 180 jt/thn).</p>
           </div>
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3.5 space-y-1">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-2.5 space-y-1">
             <div class="text-xs font-bold" style="color: var(--chart-2, #0891b2);">2. Sisihkan Hasil Jualan</div>
             <p class="text-xs text-[var(--muted-foreground,#475569)]">Setiap ada omzet masuk, sisihkan misal 10% untuk tambah budget iklan.</p>
           </div>
-          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3.5 space-y-1">
+          <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-2.5 space-y-1">
             <div class="text-xs font-bold" style="color: var(--success, #059669);">3. Budget Tumbuh Sendiri (Q2&ndash;Q4)</div>
             <p class="text-xs text-[var(--muted-foreground,#475569)]">Skala iklan membesar dari omzet sendiri, tanpa keluar modal besar di depan.</p>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <!-- Controls -->
-          <div class="lg:col-span-5 rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 space-y-4">
-            <div class="space-y-2.5">
+          <div class="lg:col-span-5 rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 space-y-3">
+            <div class="space-y-2">
               <h3 class="text-sm font-semibold">Atur Simulasi Anda</h3>
               <div class="flex flex-wrap gap-2">
                 <button id="presetSafeBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] hover:border-[var(--primary,#2563eb)] cursor-pointer transition">Mode Aman: 180 jt &bull; 10% &bull; 8x</button>
@@ -1085,7 +1139,7 @@
               </div>
             </div>
 
-            <label class="block space-y-2">
+            <label class="block space-y-1.5">
               <div class="flex justify-between text-xs">
                 <span class="font-medium text-[var(--muted-foreground,#475569)]">Modal Awal 1 Tahun</span>
                 <span id="valInitBudget" class="font-mono font-bold text-[var(--foreground,#0f172a)]">Rp 180 jt</span>
@@ -1094,7 +1148,7 @@
               <div class="flex justify-between text-xs text-[var(--muted-foreground,#475569)]"><span>Rp 100 jt</span><span>Rp 500 jt</span></div>
             </label>
 
-            <label class="block space-y-2">
+            <label class="block space-y-1.5">
               <div class="flex justify-between text-xs">
                 <span class="font-medium text-[var(--muted-foreground,#475569)]">Sisihkan % Omzet untuk Iklan</span>
                 <span id="valReinvest" class="font-mono font-bold text-[var(--foreground,#0f172a)]">10%</span>
@@ -1103,7 +1157,7 @@
               <div class="flex justify-between text-xs text-[var(--muted-foreground,#475569)]"><span>0% (Tetap)</span><span>20% (Agresif)</span></div>
             </label>
 
-            <label class="block space-y-2">
+            <label class="block space-y-1.5">
               <div class="flex justify-between text-xs">
                 <span class="font-medium text-[var(--muted-foreground,#475569)]">Target ROAS (Omzet per 1x Budget)</span>
                 <span id="valRoas" class="font-mono font-bold text-[var(--foreground,#0f172a)]">8,0x</span>
@@ -1114,25 +1168,25 @@
           </div>
 
           <!-- Output Visual -->
-          <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="lg:col-span-7 flex flex-col gap-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4">
+              <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3">
                 <div class="text-xs text-[var(--muted-foreground,#475569)]">Total Budget Terpakai (1 Tahun)</div>
                 <div id="outTotalBudget" class="text-2xl font-bold font-mono tabular-nums mt-1">Rp 0 jt</div>
               </div>
-              <div class="rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)] p-4">
+              <div class="rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)] p-3">
                 <div class="text-xs font-semibold text-[var(--primary,#2563eb)]">Total Estimasi Omzet 1 Tahun</div>
                 <div id="outTotalRev" class="text-2xl font-bold font-mono tabular-nums mt-1" style="color: var(--success, #059669);">Rp 0 M</div>
               </div>
             </div>
 
-            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-5 flex-1 space-y-3">
+            <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-4 flex-1 space-y-2">
               <div class="grid grid-cols-12 gap-2 text-xs font-semibold text-[var(--muted-foreground,#475569)] pb-2 border-b border-[var(--card-border,#e2e8f0)]">
                 <div class="col-span-2">Kuartal</div>
                 <div class="col-span-4 text-right">Budget Marketing</div>
                 <div class="col-span-6 text-right">Estimasi Omzet</div>
               </div>
-              <div id="simBars" class="space-y-3"></div>
+              <div id="simBars" class="space-y-2"></div>
             </div>
           </div>
         </div>
@@ -1239,6 +1293,34 @@
         return btn;
       });
 
+      const headerEl = document.querySelector('header');
+      const footerEl = document.querySelector('footer');
+
+      function fitStage() {
+        const activeSlide = slides[current];
+        if (!activeSlide) return;
+        const activeCard = activeSlide.querySelector('.print-card');
+        slides.forEach((s) => {
+          s.style.width = '';
+          s.style.height = '';
+          const c = s.querySelector('.print-card');
+          if (c) c.style.transform = '';
+        });
+        if (window.innerWidth >= 1024 && activeCard) {
+          const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+          const footerH = footerEl ? footerEl.getBoundingClientRect().height : 0;
+          const availH = window.innerHeight - headerH - footerH - 24;
+          const availW = window.innerWidth - 32;
+          const rawScale = Math.min(availW / 1200, availH / 675, 1.05);
+          const scale = Math.max(0.5, rawScale);
+          activeSlide.style.width = Math.round(1200 * scale) + 'px';
+          activeSlide.style.height = Math.round(675 * scale) + 'px';
+          activeCard.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        }
+      }
+
+      window.addEventListener('resize', fitStage);
+
       function goTo(index) {
         if (index < 0 || index >= total) return;
         current = index;
@@ -1256,6 +1338,7 @@
         footerTitle.textContent = slides[current].dataset.title || ('Slide ' + (current + 1));
         prevBtn.disabled = current === 0;
         nextBtn.disabled = current === total - 1;
+        fitStage();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
