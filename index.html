@@ -704,7 +704,7 @@
         <div class="space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Audit Kinerja Lintas Tim</div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Evaluasi Bottleneck: Sisi Marketing vs Sales</h2>
-          <p class="text-sm text-[var(--muted-foreground,#475569)]">Kebocoran bukan kesalahan satu tim saja: Marketing bermasalah di kualitas lead, Sales di proses discovery &amp; closing, plus retensi produk di Aseta.</p>
+          <p class="text-sm text-[var(--muted-foreground,#475569)]">Kebocoran terjadi di lintas fungsi: Marketing di kualitas lead, dua PIC Sales (Aseta &amp; WMS terpisah) dengan bottleneck berbeda, plus retensi produk di Aseta.</p>
         </div>
 
         <!-- 2-Column Marketing vs Sales -->
@@ -736,41 +736,45 @@
               <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--success, #059669);">Aksi Wajib Marketing</div>
               <ul class="space-y-1.5 text-[11px] text-[var(--foreground,#0f172a)] leading-snug">
                 <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span>Ubah KPI utama dari jumlah lead ke <strong>SQL / Meeting Qualified &amp; Cost per Meeting</strong>.</span></li>
-                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span>Wajibkan filter ICP + kisaran investasi/profil klien di landing page (kurangi sampah lead).</span></li>
+                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span>Wajibkan filter ICP terpisah (Aseta vs WMS) + kisaran investasi/profil klien di landing page agar beban screening masing-masing PIC Sales turun.</span></li>
                 <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span>Audit adset/channel: <strong>matikan kampanye</strong> yang cetak ratusan lead tapi 0 meeting.</span></li>
               </ul>
             </div>
           </div>
 
-          <!-- Kolom Kanan: Sales -->
-          <div class="rounded-xl border-2 p-4 space-y-2.5 bg-[var(--background,#f8fafc)]" style="border-color: var(--warning, #d97706);">
+          <!-- Kolom Kanan: Sales (PIC Terpisah) -->
+          <div class="rounded-xl border-2 p-4 space-y-2 bg-[var(--background,#f8fafc)]" style="border-color: var(--warning, #d97706);">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h3 class="text-base font-bold text-[var(--foreground,#0f172a)]">Evaluasi Sisi Sales</h3>
-                <p class="text-[11px] text-[var(--muted-foreground,#475569)]">Mid–Bottom Funnel &bull; Quote &rarr; Closing WMS 2,9% &bull; Aseta 11,5%</p>
+                <h3 class="text-base font-bold text-[var(--foreground,#0f172a)]">Evaluasi Sisi Sales (PIC Terpisah)</h3>
+                <p class="text-[11px] text-[var(--muted-foreground,#475569)]">Aseta &amp; WMS ditangani orang berbeda &bull; Bottleneck spesifik per produk</p>
               </div>
-              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">DISCOVERY &amp; CLOSING</span>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">2 PIC TERPISAH</span>
             </div>
 
-            <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] p-2.5 text-[11px]">
-              <strong class="text-[var(--foreground,#0f172a)]">Bukti Data:</strong> WMS kirim <strong>68 quotation</strong> (&gt;64 meeting) tapi hanya <strong>2 closing (2,9%)</strong>. Aseta punya 52 quote &amp; 23 trial namun hanya <strong>6 closing (11,5%)</strong>.
+            <!-- Sub-blok 1: PIC Sales Aseta -->
+            <div class="rounded-lg border p-2.5 space-y-1 bg-[var(--card,#ffffff)]" style="border-color: rgba(220,38,38,0.35);">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-bold text-[var(--foreground,#0f172a)]">PIC Sales Aseta</span>
+                <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded" style="background: rgba(220,38,38,0.1); color: var(--error, #dc2626);">1.991 &rarr; 77 mtg &rarr; 23 trial / 52 quote &rarr; 6 (11,5%)</span>
+              </div>
+              <p class="text-[11px] text-[var(--foreground,#0f172a)] leading-snug"><strong>Reason:</strong> Waktu habis menyaring 1.991 raw leads sendiri; meeting&rarr;trial (29,9%) &amp; quote&rarr;closing (11,5%) masih rendah karena gap kualifikasi kebutuhan &amp; follow-up pasca-trial/quotation.</p>
+              <p class="text-[11px] leading-snug"><strong style="color: var(--success, #059669);">Perbaikan:</strong> Optimalkan proses meeting valid, SLA respon &lt;15–30 menit untuk lead terfilter, perkuat tindak lanjut <strong>Meeting &rarr; Trial &rarr; Closing</strong>, &amp; <strong>Win-Loss Audit &amp; Re-activation</strong>.</p>
             </div>
 
-            <div class="space-y-1.5 text-xs">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground,#475569)]">Yang Perlu Dievaluasi</div>
-              <ul class="space-y-1.5 text-[11px] text-[var(--foreground,#0f172a)] leading-snug">
-                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--warning, #d97706);">1.</span><span><strong>Beban screening merusak SLA:</strong> Sales kelelahan memilah 3.739 raw leads sehingga respon ke prospek panas menjadi lambat dan peluang hilang.</span></li>
-                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--warning, #d97706);">2.</span><span><strong>Trial &amp; follow-up lemah:</strong> Konversi trial Aseta (23&rarr;6) dan tindak lanjut 112 quotation masih perlu dioptimalkan untuk meningkatkan closing.</span></li>
-              </ul>
+            <!-- Sub-blok 2: PIC Sales WMS -->
+            <div class="rounded-lg border p-2.5 space-y-1 bg-[var(--card,#ffffff)]" style="border-color: rgba(217,119,6,0.4);">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-bold text-[var(--foreground,#0f172a)]">PIC Sales WMS</span>
+                <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">1.748 &rarr; 64 mtg &rarr; 68 quote &rarr; 2 (2,9%)</span>
+              </div>
+              <p class="text-[11px] text-[var(--foreground,#0f172a)] leading-snug"><strong>Reason:</strong> Beban screening 1.748 raw leads memperlambat respon; 68 quotation hanya jadi 2 closing (2,9%) &mdash; butuh penguatan kualifikasi enterprise (decision maker, kebutuhan teknis gudang, timeline) &amp; follow-up siklus deal panjang.</p>
+              <p class="text-[11px] leading-snug"><strong style="color: var(--success, #059669);">Perbaikan:</strong> <strong>Wajib Discovery Call sebelum Quotation</strong> (optimalkan proses meeting valid), ritme follow-up/demo teknis/POC enterprise, &amp; <strong>Win-Loss Audit &amp; Re-activation</strong>.</p>
             </div>
 
-            <div class="space-y-1.5 text-xs pt-0.5">
-              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--success, #059669);">Aksi Wajib Sales</div>
-              <ul class="space-y-1.5 text-[11px] text-[var(--foreground,#0f172a)] leading-snug">
-                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span><strong>Wajib Discovery Call sebelum Quotation</strong> &mdash; optimalkan proses meeting valid.</span></li>
-                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span>Pisahkan peran screening (SDR) vs closing (AE) dengan <strong>SLA respon &lt;15–30 menit</strong>.</span></li>
-                <li class="flex items-start gap-2"><span class="font-bold shrink-0" style="color: var(--success, #059669);">&check;</span><span><strong>Win-Loss Audit &amp; Re-activation</strong>.</span></li>
-              </ul>
+            <!-- Standar Bersama -->
+            <div class="rounded-lg border border-[var(--border,#e2e8f0)] bg-[var(--card,#ffffff)] px-2.5 py-1.5 text-[10.5px] leading-snug text-[var(--foreground,#0f172a)]">
+              <strong>Standar Bersama (Kedua PIC):</strong> Pisahkan screening awal (filter form / SDR) agar <strong>PIC Aseta</strong> fokus ke volume SaaS cepat dan <strong>PIC WMS</strong> fokus mengawal deal enterprise bernilai tinggi.
             </div>
           </div>
         </div>
@@ -788,10 +792,10 @@
             </div>
             <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold">2. Sales (Quote &rarr; Closing)</span>
-                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">WMS 2,9% &rarr; &ge;10%</span>
+                <span class="font-bold">2. Sales (PIC Aseta &amp; WMS)</span>
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full whitespace-nowrap" style="background: rgba(217,119,6,0.12); color: var(--warning, #d97706);">WMS 2,9%&rarr;&ge;10% &bull; Aseta 11,5%&rarr;&ge;20%</span>
               </div>
-              <p class="text-[11px] text-[var(--muted-foreground,#475569)] leading-snug">Dengan volume 68 quote WMS yang sama, close rate 10% saja berarti <strong>~7 deal (&gt;Rp 2 M)</strong> tanpa tambahan biaya iklan.</p>
+              <p class="text-[11px] text-[var(--muted-foreground,#475569)] leading-snug">PIC WMS fokus naikkan closing enterprise (<strong>~7 deal / &gt;Rp 2 M</strong> dari 68 quote), PIC Aseta fokus percepat konversi trial &amp; quotation.</p>
             </div>
             <div class="rounded-xl border border-[var(--border,#e2e8f0)] bg-[var(--background,#f8fafc)] p-3 space-y-1">
               <div class="flex items-center justify-between gap-2">
